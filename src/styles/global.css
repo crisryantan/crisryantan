@@ -1195,9 +1195,25 @@
   }
 }
 
+/* Less motion: no owl, no reveal and no delay that would hide a room first. */
 @media (prefers-reduced-motion: reduce) {
   .fm-owl {
     display: none;
+  }
+
+  .fm .fm-room,
+  .fm .fm-side,
+  .fm .fm-ink,
+  .fm .fm-chip,
+  .fm .fm-aside-title,
+  .fm .fm-who > span,
+  .fm .fm-print,
+  .fm .fm-note-text {
+    animation: none !important;
+  }
+
+  .fm-print[data-mode='walk'] {
+    opacity: 0.85;
   }
 }
 

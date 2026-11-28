@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
 
 /**
  * The Marauder's Map for the software factory post: a parchment map of the
@@ -426,6 +426,24 @@ const buildGeometry = (boxes, width, height) => {
 const useIsoLayoutEffect =
   typeof window === 'undefined' ? useEffect : useLayoutEffect
 
+const REDUCE_QUERY = '(prefers-reduced-motion: reduce)'
+const wantsLessMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia(REDUCE_QUERY).matches
+
+// The reader's "reduce motion" setting, followed live: turning it on mid-tour
+// stops the tour.
+const usePrefersReducedMotion = () => {
+  const [reduce, setReduce] = useState(false)
+  useIsoLayoutEffect(() => {
+    const query = window.matchMedia(REDUCE_QUERY)
+    const update = () => setReduce(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return reduce
+}
+
 // Two small line drawings for rooms with no portrait: my hat, and a scroll for a
 // script.
 const Glyph = ({ kind }) => (
@@ -472,10 +490,11 @@ const Icon = ({ d }) => (
 )
 
 const FleetMap = () => {
-  const reduce = useReducedMotion()
+  const reduce = usePrefersReducedMotion()
   const figureRef = useRef(null)
   const gridRef = useRef(null)
   const roomEls = useRef({})
+  const autoStart = useRef(null)
   const seen = useInView(figureRef, { once: true, amount: 0.15 })
   const onScreen = useInView(figureRef, { amount: 0.05 })
 
@@ -497,16 +516,40 @@ const FleetMap = () => {
 
   // Hide the ink only once the client is here to draw it back in.
   useIsoLayoutEffect(() => {
-    if (!reduce) setState((s) => (s === 'plain' ? 'armed' : s))
+    if (!wantsLessMotion()) setState((s) => (s === 'plain' ? 'armed' : s))
+  }, [])
+
+  // Less motion: everything stays inked in, and nothing plays by itself.
+  useEffect(() => {
+    if (!reduce) return
+    setState('plain')
+    setPlaying(false)
   }, [reduce])
 
+  const cancelAutoStart = () => {
+    clearTimeout(autoStart.current)
+    autoStart.current = null
+  }
+
+  // The reveal, then the tour starts by itself unless the reader got there first.
   useEffect(() => {
-    if (!seen) return undefined
+    if (!seen || reduce) return undefined
     setState('shown')
-    if (reduce) return undefined
-    const timer = setTimeout(() => setPlaying(true), 1900)
-    return () => clearTimeout(timer)
+    autoStart.current = setTimeout(() => {
+      autoStart.current = null
+      setPlaying(true)
+    }, 1900)
+    return cancelAutoStart
   }, [seen, reduce])
+
+  // A walk only lasts while the tour is playing in view: paused or scrolled
+  // away mid-corridor, it arrives at once, so the footprints and the timer
+  // never drift apart.
+  useEffect(() => {
+    if (!walking || (playing && onScreen)) return
+    setWalking(false)
+    setStep((s) => Math.min(last, s + 1))
+  }, [walking, playing, onScreen, last])
 
   const measure = useCallback(() => {
     const grid = gridRef.current
@@ -557,6 +600,7 @@ const FleetMap = () => {
   }, [playing, onScreen, geo, step, walking, last, routePairs])
 
   const choose = (id) => {
+    cancelAutoStart()
     setPlaying(false)
     setWalking(false)
     const index = route.indexOf(id)
@@ -569,6 +613,7 @@ const FleetMap = () => {
   }
 
   const go = (delta) => {
+    cancelAutoStart()
     setPlaying(false)
     setWalking(false)
     setPicked(null)
@@ -576,6 +621,7 @@ const FleetMap = () => {
   }
 
   const follow = (key) => {
+    cancelAutoStart()
     setRouteKey(key)
     setStep(0)
     setWalking(false)
@@ -585,6 +631,7 @@ const FleetMap = () => {
   }
 
   const togglePlay = () => {
+    cancelAutoStart()
     setPicked(null)
     if (!playing && step >= last) setStep(0)
     setPlaying((p) => !p)

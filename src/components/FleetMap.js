@@ -495,6 +495,7 @@ const FleetMap = () => {
   const gridRef = useRef(null)
   const roomEls = useRef({})
   const autoStart = useRef(null)
+  const revealed = useRef(false)
   const seen = useInView(figureRef, { once: true, amount: 0.15 })
   const onScreen = useInView(figureRef, { amount: 0.05 })
 
@@ -531,15 +532,21 @@ const FleetMap = () => {
     autoStart.current = null
   }
 
-  // The reveal, then the tour starts by itself unless the reader got there first.
+  // The reveal, then the tour starts by itself unless the reader got there
+  // first. Once only: a setting switched off and on again replays neither.
   useEffect(() => {
-    if (!seen || reduce) return undefined
+    if (!seen || reduce || revealed.current) return undefined
+    revealed.current = true
     setState('shown')
     autoStart.current = setTimeout(() => {
       autoStart.current = null
       setPlaying(true)
     }, 1900)
-    return cancelAutoStart
+    return () => {
+      // Cut short before the tour began: let the reveal run again next time.
+      if (autoStart.current) revealed.current = false
+      cancelAutoStart()
+    }
   }, [seen, reduce])
 
   // A walk only lasts while the tour is playing in view: paused or scrolled

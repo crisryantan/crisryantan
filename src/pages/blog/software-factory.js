@@ -46,7 +46,7 @@ const desks = [
   [
     'Snape',
     'Data Analyst',
-    'Investigates data read-only, with a query attached to every number. His potions book is full of corrections to the official recipe, the attitude I want from whoever reads my data.',
+    "Investigates data read-only, with a query attached to every number. When an alert pages the team he's on it first, posting what broke and the evidence in the alert's thread, and he remembers how each monitor has behaved before. If someone on call asks for a fix, the factory builds one and he brings back the PR. His potions book is full of corrections to the official recipe, the attitude I want from whoever reads my data.",
   ],
   [
     "Dumbledore's portrait",
@@ -122,10 +122,10 @@ const SoftwareFactoryPage = () => (
     </p>
     <p>
       McGonagall drafts the tasks. Harry builds them. Hermione and Moody review
-      the code from the other model family. Ron keeps goal on CI. Voldemort
-      designs the big projects, and the house-elves clean up overnight. I'm the
-      Headmaster, which mostly means making the calls they bring back to my
-      office.
+      the code from the other model family. Ron keeps goal on CI, and Snape is
+      first on any alert. Voldemort designs the big projects, and the
+      house-elves clean up overnight. I'm the Headmaster, which mostly means
+      making the calls they bring back to my office.
     </p>
     <p>
       Over the summer I averaged about 90 GitHub contributions a week. Since the
@@ -189,9 +189,9 @@ const SoftwareFactoryPage = () => (
       follows an ask from my words to a watched merge. A small task takes the
       short way to Harry, and a big one goes through a design and a plan first.
       Pick a trail to follow, or tap any room to see who works there. The rooms
-      alongside handle messages, memory, data, model choices, and cleanup.
-      They're the supporting cast rather than another approval step on every
-      task.
+      alongside handle messages, memory, data and alerts, model choices, and
+      cleanup. They're the supporting cast rather than another approval step on
+      every task.
     </p>
     <FleetMap />
 

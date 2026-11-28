@@ -194,13 +194,13 @@ const SIDE = [
   },
   {
     id: 'dungeons',
-    when: 'When data is needed',
+    when: 'On call',
     place: 'The dungeons',
     name: 'Snape',
-    detail: 'reads the data',
+    detail: 'reads the data, answers the alerts',
     who: ['snape'],
     story:
-      'Snape investigates data read-only, with a query attached to every number. Any step that needs a data read comes down here.',
+      'Snape reads data with a query behind every number, and any step that needs a data read comes down here. When an alert pages the team he investigates it first, remembers how that monitor has behaved before, and brings back a fix PR when someone on call asks.',
   },
   {
     id: 'owlery',

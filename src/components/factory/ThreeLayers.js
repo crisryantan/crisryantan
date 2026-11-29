@@ -14,13 +14,13 @@ const LAYERS = [
   },
   {
     label: 'Layer two',
-    name: 'Loops that start themselves',
+    name: 'Loops that start on their own',
     text: "Those jobs run in loops that start on their own, so building, review, and fixes don't wait for me to move them along.",
     icon: 'loop',
   },
   {
     label: 'Layer three',
-    name: 'Loops that learn',
+    name: 'And the loops learn',
     text: "What a reviewer catches becomes a lesson the next build reads, so the same mistake shouldn't cost me twice.",
     icon: 'spark',
   },

@@ -5,11 +5,12 @@ import { useInkReveal, wandLight } from './ink'
 /**
  * The before and after of the factory as a ledger: two inked bars that grow as
  * their numbers count up, sealed with how many times over. The contribution
- * graph the numbers come from sits under them.
+ * graph the numbers come from sits under them. With "reduce motion" on, even
+ * when it is switched on after the page loaded, the numbers are plain text.
  */
 const WeeklyJump = ({ before, after, graphLight, graphDark, caption }) => {
   const ref = useRef(null)
-  const { state } = useInkReveal(ref, 0.3)
+  const { state, reduce } = useInkReveal(ref, 0.3)
   const times = Math.round(after.value / before.value)
   return (
     <figure
@@ -38,7 +39,12 @@ const WeeklyJump = ({ before, after, graphLight, graphDark, caption }) => {
                   style={{ '--i': i, '--share': row.value / after.value }}
                 />
                 <span className="hp-jump-number">
-                  about <CountUp value={row.value} duration={1.6 + i * 0.6} />
+                  about{' '}
+                  {reduce ? (
+                    row.value
+                  ) : (
+                    <CountUp value={row.value} duration={1.6 + i * 0.6} />
+                  )}
                 </span>
               </span>
             </div>

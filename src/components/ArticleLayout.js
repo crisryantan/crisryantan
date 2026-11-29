@@ -6,6 +6,7 @@ import Layout from './Layout'
 import Seo from './SEO'
 import Reveal from './motion/Reveal'
 import ReadingProgress from './motion/ReadingProgress'
+import Footsteps from './ink/Footsteps'
 import blogPosts from '../data/blog'
 
 const slugify = (text) =>
@@ -27,9 +28,9 @@ const slugify = (text) =>
  * — so crawlers and no-JS / reduced-motion users always get the complete article.
  */
 /**
- * A post can opt into its own palette and heading face with `theme`: the blitz
- * tokens are redefined under `.theme-<name>` in global.css, light and dark, so
- * every utility inside follows. Posts without one render exactly as before.
+ * A post can opt into another palette with `theme`: the blitz tokens are
+ * redefined under `.theme-<name>` (see src/styles/themes), light and dark, so
+ * every utility inside follows. Posts without one use the site's own.
  */
 const Themed = ({ theme, children }) =>
   theme ? (
@@ -37,6 +38,18 @@ const Themed = ({ theme, children }) =>
   ) : (
     children
   )
+
+// A trail of footprints walks in before every section heading but the first
+// thing in the post.
+const withFootsteps = (children) => {
+  const out = []
+  React.Children.toArray(children).forEach((child, index) => {
+    if (index > 0 && React.isValidElement(child) && child.type === 'h2')
+      out.push(<Footsteps key={`steps-${index}`} />)
+    out.push(child)
+  })
+  return out
+}
 
 const ArticleLayout = ({
   title,
@@ -191,7 +204,7 @@ const ArticleLayout = ({
         </header>
 
         {/* Body + table of contents */}
-        <div className="bg-blitz-white py-12">
+        <div className="py-12">
           <div className="max-width-container section-padding">
             <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1fr_15rem] lg:gap-12">
               {/*
@@ -205,7 +218,7 @@ const ArticleLayout = ({
                 ref={proseRef}
                 className="prose-blitz min-w-0 max-w-none"
               >
-                {children}
+                {withFootsteps(children)}
               </article>
 
               {/* Sticky TOC (desktop) */}
@@ -242,7 +255,7 @@ const ArticleLayout = ({
         </div>
 
         {/* Footer: tags, prev/next, CTA */}
-        <div className="bg-blitz-white pb-16">
+        <div className="pb-16">
           <div className="max-width-container section-padding">
             <div className="mx-auto max-w-6xl lg:pr-[18rem]">
               {tags.length > 0 && (

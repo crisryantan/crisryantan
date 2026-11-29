@@ -138,7 +138,7 @@ const Layout = ({ children }) => {
   }, [])
 
   return (
-    <div className="min-h-[100svh] bg-blitz-white">
+    <div className="castle min-h-[100svh]">
       {/* Navigation */}
       {/* A full `transform` string so Motion runs the hide/show on the compositor;
           it fires mid-scroll, where a main-thread `y` animation stutters. */}

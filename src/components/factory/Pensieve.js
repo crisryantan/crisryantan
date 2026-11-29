@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { useInkReveal, wandLight } from './ink'
+import { useInkReveal, wandLight } from '../ink/hooks'
 
 /**
  * The Pensieve as a basin: what is poured in on the left, the pool in the

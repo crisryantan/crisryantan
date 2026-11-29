@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { useInkReveal } from './ink'
+import { useInkReveal } from './hooks'
 
 /**
  * A short trail of footprints between two sections of the post, walking in

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { useInkReveal, wandLight } from './ink'
+import { useInkReveal, wandLight } from '../ink/hooks'
 
 /**
  * The three layers the factory is built in, as three sheets of parchment that

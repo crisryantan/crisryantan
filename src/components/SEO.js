@@ -126,8 +126,7 @@ const Seo = ({ title, description, image, article }) => {
         sizes="180x180"
         href="/apple-touch-icon.png"
       />
-      <link rel="manifest" href="/site.webmanifest" />
-      <meta name="theme-color" content="#0A2540" />
+      <meta name="theme-color" content="#4A1C1C" />
     </Helmet>
   )
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
-import { usePrefersReducedMotion } from './ink'
+import { usePrefersReducedMotion } from '../ink/hooks'
 
 const clamp = (value) => Math.min(100, Math.max(0, value))
 

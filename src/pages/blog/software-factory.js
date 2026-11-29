@@ -2,7 +2,6 @@ import React from 'react'
 import { Link } from 'gatsby'
 import ArticleLayout from '../../components/ArticleLayout'
 import FleetMap from '../../components/FleetMap'
-import Footsteps from '../../components/factory/Footsteps'
 import HallCompare from '../../components/factory/HallCompare'
 import Pensieve from '../../components/factory/Pensieve'
 import Roster from '../../components/factory/Roster'
@@ -127,7 +126,6 @@ const SoftwareFactoryPage = () => (
     category="AI & Productivity"
     slug="/blog/software-factory"
     tags={['AI & Productivity', 'AI Agents', 'Developer Workflow']}
-    theme="hogwarts"
   >
     <p className="text-lg italic mb-8">
       Software factories are all the rage, so I decided to join the bandwagon
@@ -163,7 +161,6 @@ const SoftwareFactoryPage = () => (
       caption="My public GitHub contribution graph on 22 November 2026. The jump starts the week the factory went live."
     />
 
-    <Footsteps />
     <h2>What I mean by a software factory</h2>
     <p>
       For me, a software factory is the whole path from an ask to a reviewed PR,
@@ -191,7 +188,6 @@ const SoftwareFactoryPage = () => (
       on.
     </p>
 
-    <Footsteps />
     <h2 id="map">The Marauder's Map</h2>
     <p>
       This is how work moves through the castle, footprints and all. The trail
@@ -204,7 +200,6 @@ const SoftwareFactoryPage = () => (
     </p>
     <FleetMap />
 
-    <Footsteps />
     <h2>The Order of the Agents roster</h2>
     <Roster
       desks={desks}
@@ -217,7 +212,6 @@ const SoftwareFactoryPage = () => (
       Gringotts handles backups. Neither needs a model.
     </p>
 
-    <Footsteps />
     <h2>The Pensieve</h2>
     <p>
       The Pensieve is the context lake of my software factory: one pool of
@@ -264,7 +258,6 @@ const SoftwareFactoryPage = () => (
       record of what was approved and reviewed is never touched.
     </p>
 
-    <Footsteps />
     <h2>The Great Hall</h2>
     <p>
       The Great Hall is a small web page on my machine that shows the whole
@@ -287,7 +280,6 @@ const SoftwareFactoryPage = () => (
       itself never merges or deploys anything.
     </p>
 
-    <Footsteps />
     <h2>Closing thoughts</h2>
     <p>
       The biggest change is what I no longer chase. Scripts do the watching. An

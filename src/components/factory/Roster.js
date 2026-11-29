@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { useInkReveal, wandLight } from './ink'
+import { useInkReveal, wandLight } from '../ink/hooks'
 
 /**
  * The staff table: a wall of portraits, and the desk of whichever one was

@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import CountUp from '../motion/CountUp'
-import { useInkReveal, wandLight } from './ink'
+import { useInkReveal, wandLight } from '../ink/hooks'
 
 /**
  * The before and after of the factory as a ledger: two inked bars that grow as

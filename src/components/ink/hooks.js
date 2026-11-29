@@ -2,10 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 
 /**
- * Shared behaviour for the software factory post's parchment pieces (the map,
- * the roster, the Pensieve and the rest): the reveal that inks a panel in once
- * it scrolls into view, the reader's "reduce motion" setting followed live, and
- * the pool of wand light under the pointer.
+ * Shared behaviour for the site's parchment pieces (the panels in the posts and
+ * on the home page): the reveal that inks a panel in once it scrolls into view,
+ * the reader's "reduce motion" setting followed live, and the pool of wand
+ * light under the pointer.
  */
 
 // useLayoutEffect on the client, useEffect on the server (avoids the SSR warning).

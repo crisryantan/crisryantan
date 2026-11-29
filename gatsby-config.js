@@ -28,8 +28,8 @@ module.exports = {
         name: 'Cris Ryan Tan - Senior Software Engineer Portfolio',
         short_name: 'CRT Portfolio',
         start_url: '/',
-        background_color: '#111827',
-        theme_color: '#0A2540',
+        background_color: '#F5EDD8',
+        theme_color: '#4A1C1C',
         display: 'minimal-ui',
         icon: 'src/assets/images/website-icon.png',
         legacy: true, // This prevents the non-square icon warning

@@ -1,0 +1,32 @@
+/*
+ * The site's first palette (navy, cyan and teal), kept for reference. It is not
+ * imported anywhere. To bring it back for one post, import this file from
+ * global.css and pass theme="classic" to ArticleLayout.
+ */
+.theme-classic {
+  --blitz-primary: 10 37 64; /* #0A2540 deep navy, headings */
+  --blitz-primary-light: 30 58 95;
+  --blitz-accent: 24 255 255; /* #18FFFF electric cyan */
+  --blitz-soft: 0 191 165; /* #00BFA5 teal */
+  --blitz-coral: 255 111 97; /* #FF6F61 */
+  --blitz-coral-light: 255 154 145;
+  --blitz-sand: 245 245 220; /* #F5F5DC warm neutral surface */
+  --blitz-sand-light: 250 250 245;
+  --blitz-charcoal: 34 40 49; /* #222831 body text */
+  --blitz-lavender: 163 157 206; /* #A39DCE divider */
+  --blitz-white: 255 255 255; /* page background */
+}
+
+.dark .theme-classic {
+  --blitz-primary: 226 232 240; /* light slate, headings on dark */
+  --blitz-primary-light: 203 213 225;
+  --blitz-accent: 45 255 255;
+  --blitz-soft: 45 212 191;
+  --blitz-coral: 251 146 120;
+  --blitz-coral-light: 255 170 150;
+  --blitz-sand: 20 28 44; /* elevated surface */
+  --blitz-sand-light: 15 22 36;
+  --blitz-charcoal: 205 213 226; /* body text on dark */
+  --blitz-lavender: 92 104 132; /* dimmer divider */
+  --blitz-white: 8 12 22; /* deep navy-black page background */
+}

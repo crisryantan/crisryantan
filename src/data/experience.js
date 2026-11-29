@@ -24,7 +24,7 @@ const experience = [
       </>,
       <>
         Shipped <strong>automatic button and link click tracking</strong> in the
-        mParticle Web SDK, on by default with no partner code. It opens a{' '}
+        mParticle Web SDK. It opens a{' '}
         <strong>new stream of shopper intent for the Rokt Brain</strong>: cart,
         checkout and payment signals, 64% tied to a known shopper, with checkout
         intent seen about two minutes before 96% of orders.

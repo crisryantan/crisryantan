@@ -1,7 +1,11 @@
 /**
  * Blog index. Single source of truth for the home page preview grid and the
- * ArticleLayout prev/next navigation (ordered as displayed). Archived posts
- * live in /archive/blog, outside src/pages, so they are not built or linked.
+ * ArticleLayout prev/next navigation (ordered as displayed).
+ *
+ * Two older posts are unlisted on purpose: ai-agents-productivity and
+ * claude-skills-institutional-knowledge. Their pages still build and their old
+ * links still work, but nothing on the site lists or links to them, so they are
+ * left out of this list.
  */
 const blogPosts = [
   {

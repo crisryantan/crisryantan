@@ -1319,3 +1319,1081 @@
     transform: translateY(-5px) rotate(5deg);
   }
 }
+
+/*
+ * The rest of the software factory post, in the map's hand
+ * (src/components/factory). A panel is `.fm` plus one `.hp-*` class, so it
+ * shares the map's parchment, inked frame and wand light. Anything marked
+ * `.hp-ink` is hidden only while its panel is `armed`, then inks in by `--i`.
+ * `.hp-live-only` marks what needs JavaScript: the post's <noscript> style
+ * hides it and lists every desk instead.
+ */
+.fm[data-state='armed'] .hp-ink {
+  opacity: 0;
+}
+
+.fm[data-state='shown'] .hp-ink {
+  animation: fm-ink-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i) * 85ms + 150ms);
+}
+
+.hp-caption {
+  display: block;
+  margin-top: 0.6rem;
+  color: rgb(var(--blitz-charcoal) / 0.6);
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Footprints between two sections. */
+.hp-steps {
+  display: flex;
+  justify-content: center;
+  margin: 2.75rem 0 -1.5rem;
+  color: rgb(var(--blitz-primary));
+}
+
+.hp-steps svg {
+  width: 17rem;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hp-step {
+  fill: currentColor;
+  opacity: 0.4;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hp-steps[data-state='armed'] .hp-step {
+  opacity: 0;
+}
+
+.hp-steps[data-state='shown'] .hp-step {
+  animation: hp-walk 0.5s ease-out backwards;
+  animation-delay: calc(var(--n) * 130ms);
+}
+
+/* The weekly tally: two bars, a wax seal, and the graph they come from. */
+.hp-jump-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+}
+
+.hp-jump-rows {
+  display: grid;
+  flex: 1;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.hp-jump-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.3rem;
+}
+
+.hp-bar {
+  flex: none;
+  width: calc(var(--share) * (100% - 6.6rem));
+  height: 1rem;
+  border: 1.5px solid var(--fm-ink);
+  border-radius: 3px 9px 4px 10px / 9px 3px 10px 4px;
+  background: repeating-linear-gradient(
+    -55deg,
+    rgb(var(--blitz-primary) / 0.55) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+.hp-jump-row:last-child .hp-bar {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--blitz-accent) / 0.9),
+    rgb(var(--blitz-soft) / 0.9)
+  );
+  box-shadow: 0 0 16px rgb(var(--blitz-accent) / 0.5);
+}
+
+.hp-jump-number {
+  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-size: 1.3rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hp-jump[data-state='armed'] .hp-bar {
+  clip-path: inset(0 100% 0 0);
+}
+
+.hp-jump[data-state='shown'] .hp-bar {
+  animation: hp-grow 1.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i) * 500ms + 250ms);
+}
+
+.hp-seal {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  display: grid;
+  flex: none;
+  width: 3.8rem;
+  height: 3.8rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #b8382f, #7d1f1f 62%, #591313);
+  box-shadow:
+    0 8px 16px -6px rgb(40 10 10 / 0.7),
+    inset 0 0 0 3px rgb(255 255 255 / 0.12),
+    inset 0 0 0 8px rgb(0 0 0 / 0.14);
+  color: #fbe9d2;
+  text-align: center;
+  rotate: -9deg;
+}
+
+.hp-seal b {
+  display: block;
+  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.hp-seal small {
+  margin-left: 0.06em;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.62em;
+}
+
+.hp-seal i {
+  display: block;
+  font-size: 0.5rem;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.hp-jump[data-state='armed'] .hp-seal {
+  opacity: 0;
+}
+
+.hp-jump[data-state='shown'] .hp-seal {
+  animation: hp-stamp 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) 2.2s backwards;
+}
+
+.hp-jump-graph {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.4rem 1.3rem;
+}
+
+.fm .hp-jump-graph img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid rgb(var(--blitz-primary) / 0.25);
+  border-radius: 8px;
+  mix-blend-mode: multiply;
+}
+
+.dark .fm .hp-jump-graph img {
+  mix-blend-mode: screen;
+}
+
+.fm .hp-caption {
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* The three layers: three sheets of parchment. */
+.fm .hp-layers-list {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.4rem 1.25rem;
+  list-style: none;
+}
+
+.fm .hp-layer {
+  margin: 0;
+  padding: 0.9rem 0.95rem 1rem;
+  border: 1.5px solid rgb(var(--blitz-primary) / 0.8);
+  border-radius: 12px 4px 10px 5px / 5px 10px 4px 12px;
+  background: rgb(var(--blitz-white) / 0.6);
+  transition:
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.hp-layer:nth-child(1) {
+  rotate: -0.6deg;
+}
+
+.hp-layer:nth-child(2) {
+  rotate: 0.5deg;
+}
+
+.hp-layer:nth-child(3) {
+  rotate: -0.3deg;
+}
+
+.hp-layer:hover {
+  box-shadow: 0 12px 22px -10px rgb(var(--blitz-primary) / 0.55);
+  translate: 0 -3px;
+}
+
+.hp-layer-icon {
+  display: block;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-bottom: 0.5rem;
+  color: rgb(var(--blitz-accent));
+}
+
+.hp-layer .fm-name {
+  margin-top: 0.15rem;
+  font-size: 1.2rem;
+}
+
+.hp-layer .fm-detail {
+  margin-top: 0.4rem;
+  color: rgb(var(--blitz-charcoal));
+  font-size: 0.86rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.fm[data-state='shown'] .hp-layer-icon[data-icon='loop'] {
+  animation: hp-swirl 12s linear infinite;
+}
+
+.fm[data-state='shown'] .hp-layer-icon[data-icon='spark'] {
+  animation: hp-twinkle 2.8s ease-in-out infinite;
+}
+
+/* The staff table: a wall of portraits, and the picked desk in front of it. */
+.hp-roster .fm-toggle {
+  flex-wrap: wrap;
+  justify-content: center;
+  border-radius: 1.1rem;
+}
+
+.hp-wall {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.9rem, 1fr));
+  gap: 1rem 0.3rem;
+  padding: 1.5rem 1.1rem 0.5rem;
+}
+
+.hp-portrait {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: 0.4rem;
+  color: var(--fm-ink);
+  transition: opacity 0.35s ease;
+}
+
+.hp-frame {
+  display: block;
+  width: 3.3rem;
+  height: 3.3rem;
+  padding: 3px;
+  border: 1.5px solid var(--fm-ink);
+  border-radius: 9999px;
+  background: rgb(var(--blitz-sand));
+  box-shadow: 0 4px 9px rgb(var(--blitz-primary) / 0.3);
+  transition:
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.fm .hp-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 9999px;
+}
+
+.fm[data-state='shown'] .hp-frame {
+  animation: fm-bob 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.41s);
+}
+
+.hp-portrait:hover .hp-frame,
+.hp-portrait[aria-pressed='true'] .hp-frame {
+  scale: 1.07;
+  translate: 0 -4px;
+}
+
+.hp-portrait[aria-pressed='true'] .hp-frame {
+  border-color: rgb(var(--blitz-accent));
+  box-shadow:
+    0 0 0 3px rgb(var(--blitz-accent) / 0.4),
+    0 10px 22px -6px rgb(var(--blitz-accent) / 0.8);
+}
+
+.hp-portrait-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.66rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.hp-portrait[aria-pressed='true'] .hp-portrait-name {
+  font-weight: 600;
+  opacity: 1;
+}
+
+.hp-portrait[data-dim] {
+  opacity: 0.28;
+}
+
+.hp-pager {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hp-pager > span {
+  min-width: 7.5rem;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.hp-stage {
+  position: relative;
+  z-index: 1;
+  margin: 0.9rem 1.1rem 1.3rem;
+  padding: 1.1rem 1.1rem 1.2rem;
+  border: 1px solid rgb(var(--blitz-primary) / 0.35);
+  border-radius: 12px;
+  background: rgb(var(--blitz-white) / 0.8);
+  box-shadow: 0 16px 36px -18px rgb(var(--blitz-primary) / 0.6);
+  color: rgb(var(--blitz-charcoal));
+}
+
+.hp-desk {
+  display: none;
+  grid-template-areas:
+    'pic place'
+    'pic name'
+    'job job';
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.9rem;
+}
+
+.hp-desk[data-on] {
+  display: grid;
+  animation: hp-step-forward 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hp-desk-text {
+  display: contents;
+}
+
+.hp-desk-portrait {
+  display: block;
+  grid-area: pic;
+  align-self: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 4px;
+  border: 2px solid rgb(var(--blitz-accent));
+  border-radius: 9999px;
+  background: rgb(var(--blitz-sand));
+  box-shadow:
+    0 0 0 4px rgb(var(--blitz-accent) / 0.22),
+    0 12px 24px -10px rgb(var(--blitz-primary) / 0.7);
+}
+
+.fm .hp-desk-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 9999px;
+}
+
+.hp-desk .fm-place {
+  grid-area: place;
+  align-self: end;
+}
+
+.hp-desk-name {
+  grid-area: name;
+  align-self: start;
+  margin-top: 0.15rem;
+  color: rgb(var(--blitz-primary));
+  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.hp-desk-job {
+  grid-area: job;
+  margin-top: 0.85rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+/* The Pensieve: what goes in, the bowl, and who gets to look. */
+.hp-pensieve {
+  --hp-silver-1: 240 249 255;
+  --hp-silver-2: 150 188 214;
+  --hp-silver-3: 70 112 148;
+}
+
+.dark .hp-pensieve {
+  --hp-silver-1: 216 241 255;
+  --hp-silver-2: 84 136 184;
+  --hp-silver-3: 20 42 78;
+}
+
+.hp-pool {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  padding: 1.4rem 1.25rem 0.4rem;
+}
+
+.fm .hp-col {
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fm .hp-slot {
+  display: grid;
+  margin: 0;
+  padding: 0.45rem 0;
+}
+
+.hp-card {
+  position: relative;
+  display: block;
+  padding: 0.65rem 0.8rem 0.75rem;
+  border: 1.5px solid rgb(var(--blitz-primary) / 0.8);
+  border-radius: 12px 4px 10px 5px / 5px 10px 4px 12px;
+  background: rgb(var(--blitz-white) / 0.6);
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.hp-card[data-aside],
+.hp-card[data-sealed] {
+  border-style: dashed;
+  border-color: rgb(var(--blitz-primary) / 0.6);
+}
+
+.hp-card .fm-name {
+  margin-top: 0;
+}
+
+.hp-card .fm-detail {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  transition: opacity 0.4s ease;
+}
+
+.hp-card .fm-who {
+  top: -0.85rem;
+  transition: opacity 0.4s ease;
+}
+
+.hp-card[data-sealed] {
+  background: rgb(var(--blitz-white) / 0.25);
+}
+
+.hp-card[data-sealed] .fm-name,
+.hp-card[data-sealed] .fm-detail,
+.hp-card[data-sealed] .fm-who {
+  opacity: 0.35;
+}
+
+.hp-seal-mark {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.45rem;
+  padding: 0.14rem 0.5rem;
+  border: 1.5px solid rgb(var(--blitz-soft));
+  border-radius: 4px;
+  background: rgb(var(--blitz-white) / 0.85);
+  color: rgb(var(--blitz-soft));
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  rotate: -7deg;
+  scale: 1.7;
+  transition:
+    opacity 0.25s ease,
+    scale 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.hp-card[data-sealed] .hp-seal-mark {
+  opacity: 1;
+  scale: 1;
+}
+
+/* On a phone the flow is a short dotted line down; from `md` three lines meet. */
+.hp-flow {
+  position: relative;
+  display: block;
+  height: 2rem;
+}
+
+.hp-flow svg {
+  display: none;
+}
+
+.hp-flow::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: radial-gradient(circle, var(--fm-ink) 1px, transparent 1.4px) 0
+    0 / 2px 7px repeat-y;
+  opacity: 0.6;
+}
+
+.fm[data-state='shown'] .hp-flow::before {
+  animation: hp-flow-down 0.9s linear infinite;
+}
+
+.hp-flow path {
+  fill: none;
+  stroke: var(--fm-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 7;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.fm[data-state='shown'] .hp-flow path {
+  animation: hp-flow-along 0.9s linear infinite;
+}
+
+.fm .hp-flow path[data-off] {
+  opacity: 0.12;
+  animation-play-state: paused;
+}
+
+.hp-basin {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+
+.hp-basin-label {
+  max-width: 13rem;
+  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.hp-basin-label[data-at='bottom'] {
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-style: italic;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
+.hp-bowl {
+  position: relative;
+  display: block;
+  width: 10.5rem;
+  height: 10.5rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 32% 26%,
+    rgb(var(--blitz-white)),
+    rgb(var(--blitz-lavender)) 88%
+  );
+  box-shadow:
+    0 18px 30px -14px rgb(var(--blitz-primary) / 0.75),
+    inset 0 0 0 1.5px rgb(var(--blitz-primary) / 0.7),
+    inset 0 -7px 12px rgb(var(--blitz-primary) / 0.25);
+}
+
+/* A ring of rune marks round the rim. */
+.hp-bowl::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px dotted rgb(var(--blitz-primary) / 0.55);
+  border-radius: 9999px;
+}
+
+.hp-liquid {
+  position: absolute;
+  inset: 15px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(var(--hp-silver-1)),
+    rgb(var(--hp-silver-2)) 55%,
+    rgb(var(--hp-silver-3))
+  );
+  box-shadow:
+    inset 0 8px 16px rgb(0 0 0 / 0.38),
+    0 0 22px rgb(var(--hp-silver-2) / 0.75);
+}
+
+.hp-swirl {
+  position: absolute;
+  inset: -25%;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 12%,
+    rgb(255 255 255 / 0.8) 22%,
+    transparent 36% 52%,
+    rgb(255 255 255 / 0.5) 62%,
+    transparent 78%
+  );
+  filter: blur(7px);
+  animation: hp-swirl 16s linear infinite;
+}
+
+.hp-swirl + .hp-swirl {
+  inset: 8%;
+  opacity: 0.7;
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+
+.hp-wisps {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: hp-swirl 32s linear infinite;
+}
+
+.hp-wisps path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.95);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.9));
+}
+
+.fm .hp-pensieve-note {
+  position: relative;
+  z-index: 1;
+  margin: 0.7rem 1.25rem 1.3rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid rgb(var(--blitz-accent));
+  border-radius: 0 8px 8px 0;
+  background: rgb(var(--blitz-white) / 0.75);
+  color: rgb(var(--blitz-charcoal));
+  font-size: 0.86rem;
+  line-height: 1.5;
+  transition: border-color 0.4s ease;
+}
+
+.hp-pensieve[data-repo='public'] .hp-pensieve-note {
+  border-left-color: rgb(var(--blitz-soft));
+}
+
+.hp-pensieve-note > span {
+  display: block;
+  animation: fm-fade 0.45s ease backwards;
+}
+
+.fm .hp-keepers {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fm .hp-keeper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.65rem 0.8rem 0.75rem;
+  border: 1.5px dashed rgb(var(--blitz-primary) / 0.6);
+  border-radius: 12px 4px 10px 5px / 5px 10px 4px 12px;
+  background: rgb(var(--blitz-white) / 0.6);
+}
+
+.fm .hp-keeper img {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0;
+  border: 1.5px solid var(--fm-ink);
+  border-radius: 9999px;
+  background: rgb(var(--blitz-sand));
+}
+
+.hp-keeper .fm-name {
+  margin-top: 0.1rem;
+}
+
+.hp-keeper .fm-detail {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* The Great Hall by day and by night: drag the line across. */
+.hp-compare-figure {
+  margin: 2rem 0;
+}
+
+.hp-compare {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(var(--blitz-primary) / 0.35);
+  border-radius: 12px;
+  box-shadow: 0 22px 44px -22px rgb(var(--blitz-primary) / 0.55);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hp-compare img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  pointer-events: none;
+}
+
+.hp-compare .hp-compare-top {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 0 0 var(--cut));
+}
+
+.hp-compare input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hp-compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--cut) - 1px);
+  width: 2px;
+  background: rgb(var(--blitz-accent));
+  box-shadow: 0 0 14px rgb(var(--blitz-accent) / 0.9);
+  pointer-events: none;
+}
+
+.hp-compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 2px solid rgb(var(--blitz-accent));
+  border-radius: 9999px;
+  background: rgb(var(--blitz-white));
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
+  color: rgb(var(--blitz-primary));
+  transform: translate(-50%, -50%);
+}
+
+.hp-compare-knob path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hp-compare input:focus-visible ~ .hp-compare-line .hp-compare-knob {
+  outline: 2px solid rgb(var(--blitz-accent));
+  outline-offset: 3px;
+}
+
+/* The tags name the pictures, so they keep their colours in both themes. */
+.hp-compare-tag {
+  position: absolute;
+  bottom: 0.5rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 9999px;
+  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hp-compare-tag[data-side='day'] {
+  left: 0.6rem;
+  border: 1px solid #4a1c1c;
+  background: #f5edd8;
+  color: #4a1c1c;
+}
+
+.hp-compare-tag[data-side='night'] {
+  right: 0.6rem;
+  border: 1px solid #e6c27a;
+  background: #0d111e;
+  color: #e6c27a;
+}
+
+.hp-compare-tag[data-off] {
+  opacity: 0;
+}
+
+@media (min-width: 640px) {
+  .fm .hp-layers-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hp-seal {
+    position: static;
+    width: 4.9rem;
+    height: 4.9rem;
+  }
+
+  .hp-seal b {
+    font-size: 1.9rem;
+  }
+
+  .hp-seal i {
+    font-size: 0.56rem;
+  }
+
+  .hp-compare-tag {
+    bottom: 0.6rem;
+    padding: 0.18rem 0.65rem;
+    font-size: 0.9rem;
+  }
+
+  .hp-desk {
+    grid-template-areas:
+      'pic place'
+      'pic name'
+      'pic job';
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1.25rem;
+  }
+
+  .hp-desk-portrait {
+    align-self: start;
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+
+  .hp-desk-name {
+    font-size: 1.7rem;
+  }
+
+  .hp-desk-job {
+    margin-top: 0.6rem;
+  }
+
+  .hp-stage {
+    padding: 1.3rem 1.4rem 1.4rem;
+  }
+
+  .fm .hp-keepers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hp-pool {
+    grid-template-columns:
+      minmax(0, 1fr) 3.25rem 10.5rem 3.25rem
+      minmax(0, 1fr);
+  }
+
+  .hp-flow {
+    height: auto;
+  }
+
+  .hp-flow::before {
+    display: none;
+  }
+
+  .hp-flow svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .hp-basin {
+    display: grid;
+    place-items: center;
+  }
+
+  .hp-basin-label {
+    position: absolute;
+    left: 50%;
+    width: 12rem;
+    transform: translateX(-50%);
+  }
+
+  .hp-basin-label[data-at='top'] {
+    bottom: calc(50% + 5.9rem);
+  }
+
+  .hp-basin-label[data-at='bottom'] {
+    top: calc(50% + 5.9rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hp-wall {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    padding: 1.6rem 1.5rem 0.5rem;
+  }
+
+  .hp-stage {
+    margin: 0.9rem 1.5rem 1.5rem;
+  }
+
+  .hp-pool {
+    padding: 1.5rem 1.9rem 0.4rem;
+  }
+
+  .fm .hp-pensieve-note {
+    margin: 0.7rem 1.9rem 1.4rem;
+  }
+}
+
+/* Less motion: nothing swirls, flows, bobs or stamps, and nothing hides first. */
+@media (prefers-reduced-motion: reduce) {
+  .fm .hp-ink,
+  .fm .hp-frame,
+  .fm .hp-layer-icon,
+  .fm .hp-flow path,
+  .fm .hp-flow::before,
+  .hp-step,
+  .hp-bar,
+  .hp-seal,
+  .hp-desk,
+  .hp-swirl,
+  .hp-wisps,
+  .hp-pensieve-note > span {
+    animation: none !important;
+  }
+}
+
+@keyframes hp-walk {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  55% {
+    opacity: 0.9;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes hp-grow {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hp-stamp {
+  from {
+    opacity: 0;
+    scale: 2.4;
+    rotate: -26deg;
+  }
+}
+
+@keyframes hp-swirl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hp-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+  50% {
+    transform: scale(1.18) rotate(18deg);
+  }
+}
+
+@keyframes hp-step-forward {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+@keyframes hp-flow-along {
+  to {
+    stroke-dashoffset: -7.1;
+  }
+}
+
+@keyframes hp-flow-down {
+  to {
+    background-position: 0 7px;
+  }
+}

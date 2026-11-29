@@ -2,6 +2,12 @@ import React from 'react'
 import { Link } from 'gatsby'
 import ArticleLayout from '../../components/ArticleLayout'
 import FleetMap from '../../components/FleetMap'
+import Footsteps from '../../components/factory/Footsteps'
+import HallCompare from '../../components/factory/HallCompare'
+import Pensieve from '../../components/factory/Pensieve'
+import Roster from '../../components/factory/Roster'
+import ThreeLayers from '../../components/factory/ThreeLayers'
+import WeeklyJump from '../../components/factory/WeeklyJump'
 
 const title = 'Harry Potter and the Order of the Agents'
 const description =
@@ -81,29 +87,36 @@ const avatars = {
   'The house-elves': require('../../assets/images/avatars/elves.png').default,
 }
 
-const HallShot = ({ light, dark, alt, caption }) => (
-  <figure className="my-8">
-    <img
-      src={light}
-      alt={alt}
-      width="1600"
-      height="1125"
-      loading="lazy"
-      className="w-full h-auto rounded-lg border border-blitz-primary/20 dark:hidden"
-    />
-    <img
-      src={dark}
-      alt={alt}
-      width="1600"
-      height="1125"
-      loading="lazy"
-      className="hidden w-full h-auto rounded-lg border border-blitz-primary/20 dark:block"
-    />
-    <figcaption className="text-sm text-blitz-charcoal/60 italic mt-2 text-center">
-      {caption}
-    </figcaption>
-  </figure>
-)
+// The circles the roster's chips light up, and shorter names for its wall.
+const circles = [
+  { id: 'all', label: 'Everyone' },
+  { id: 'plans', label: 'Plans', names: ['McGonagall', 'Voldemort'] },
+  { id: 'builds', label: 'Builds', names: ['Harry', 'Hermione', 'Moody'] },
+  {
+    id: 'watches',
+    label: 'Watches',
+    names: ['Ron', "The Marauder's Map", 'Snape'],
+  },
+  {
+    id: 'house',
+    label: 'Keeps house',
+    names: ["Dumbledore's portrait", 'Ollivander', 'The house-elves'],
+  },
+]
+
+const shortNames = {
+  "The Marauder's Map": 'The Map',
+  "Dumbledore's portrait": 'The portrait',
+  'The house-elves': 'The elves',
+}
+
+// With no JavaScript, the pieces that need it step aside and the roster lists
+// every desk.
+const withoutScript =
+  '.hp-live-only{display:none!important}' +
+  '.hp-roster .hp-desk{display:grid!important}' +
+  '.hp-roster .hp-desk~.hp-desk{margin-top:1.1rem;padding-top:1.1rem;' +
+  'border-top:1px dashed rgb(var(--blitz-primary)/.35)}'
 
 const SoftwareFactoryPage = () => (
   <ArticleLayout
@@ -131,46 +144,34 @@ const SoftwareFactoryPage = () => (
       Over the summer I averaged about 90 GitHub contributions a week. Since the
       factory went live in October, it's been about 380.
     </p>
-    <figure className="my-8">
-      <img
-        src={
-          require('../../assets/images/github-contributions-light.png').default
-        }
-        alt="GitHub contribution graph for the past year. Squares are light through the summer and turn much darker from the first week of October."
-        width="912"
-        height="228"
-        loading="lazy"
-        className="w-full h-auto rounded-lg border border-blitz-primary/20 dark:hidden"
-      />
-      <img
-        src={
-          require('../../assets/images/github-contributions-dark.png').default
-        }
-        alt="GitHub contribution graph for the past year. Squares are faint through the summer and turn much brighter from the first week of October."
-        width="912"
-        height="228"
-        loading="lazy"
-        className="hidden w-full h-auto rounded-lg border border-blitz-primary/20 dark:block"
-      />
-      <figcaption className="text-sm text-blitz-charcoal/60 italic mt-2 text-center">
-        My public GitHub contribution graph on 22 November 2026. The jump starts
-        the week the factory went live.
-      </figcaption>
-    </figure>
+    <noscript>
+      <style dangerouslySetInnerHTML={{ __html: withoutScript }} />
+    </noscript>
+    <WeeklyJump
+      before={{ label: 'Over the summer', value: 90 }}
+      after={{ label: 'Since the factory went live in October', value: 380 }}
+      graphLight={{
+        src: require('../../assets/images/github-contributions-light.png')
+          .default,
+        alt: 'GitHub contribution graph for the past year. Squares are light through the summer and turn much darker from the first week of October.',
+      }}
+      graphDark={{
+        src: require('../../assets/images/github-contributions-dark.png')
+          .default,
+        alt: 'GitHub contribution graph for the past year. Squares are faint through the summer and turn much brighter from the first week of October.',
+      }}
+      caption="My public GitHub contribution graph on 22 November 2026. The jump starts the week the factory went live."
+    />
 
+    <Footsteps />
     <h2>What I mean by a software factory</h2>
     <p>
       For me, a software factory is the whole path from an ask to a reviewed PR,
       run by agents. I set the outcome and make the calls. The agents do the
       work, and nothing moves on until it's been checked.
     </p>
-    <p>
-      It's built in three layers. Every desk's job is written down in a plain
-      file: how to do it and what done looks like. Those jobs run in loops that
-      start on their own, so building, review, and fixes don't wait for me to
-      move them along. And the loops learn. What a reviewer catches becomes a
-      lesson the next build reads, so the same mistake shouldn't cost me twice.
-    </p>
+    <p>It's built in three layers.</p>
+    <ThreeLayers />
     <p>
       Scripts handle messages, worktrees, checks, and watching for changes.
       Models handle the parts that need judgment. Each task starts fresh with
@@ -183,6 +184,7 @@ const SoftwareFactoryPage = () => (
       on.
     </p>
 
+    <Footsteps />
     <h2 id="map">The Marauder's Map</h2>
     <p>
       This is how work moves through the castle, footprints and all. The trail
@@ -195,63 +197,20 @@ const SoftwareFactoryPage = () => (
     </p>
     <FleetMap />
 
+    <Footsteps />
     <h2>The Order of the Agents roster</h2>
-    <div className="my-8 overflow-x-auto">
-      <table className="w-full border-collapse text-left">
-        <caption className="sr-only">
-          The factory's desks and their jobs
-        </caption>
-        <thead>
-          <tr className="border-b border-blitz-primary/20 bg-blitz-sand">
-            <th scope="col" className="hidden p-3 sm:table-cell">
-              <span className="sr-only">Badge</span>
-            </th>
-            <th scope="col" className="p-3">
-              Desk
-            </th>
-            <th scope="col" className="p-3">
-              Job
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {desks.map(([name, role, job]) => (
-            <tr key={name} className="border-b border-blitz-primary/10">
-              <td className="hidden p-3 align-top sm:table-cell">
-                <img
-                  src={avatars[name]}
-                  alt=""
-                  width="56"
-                  height="56"
-                  loading="lazy"
-                  className="roster-avatar rounded-full"
-                />
-              </td>
-              <th scope="row" className="p-3 align-top font-semibold">
-                <img
-                  src={avatars[name]}
-                  alt=""
-                  width="40"
-                  height="40"
-                  loading="lazy"
-                  className="mb-2 block h-10 w-10 rounded-full sm:hidden"
-                />
-                {name}
-                <span className="mt-1 block text-sm font-normal text-blitz-charcoal/70">
-                  {role}
-                </span>
-              </th>
-              <td className="p-3 align-top">{job}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <Roster
+      desks={desks}
+      avatars={avatars}
+      circles={circles}
+      short={shortNames}
+    />
     <p>
       There are scripts behind the desks too. The Owl Post carries messages and
       Gringotts handles backups. Neither needs a model.
     </p>
 
+    <Footsteps />
     <h2>The Pensieve</h2>
     <p>
       The Pensieve is the context lake of my software factory: one pool of
@@ -262,6 +221,7 @@ const SoftwareFactoryPage = () => (
       When a session ends, a hook stores a short, scrubbed extract of what was
       asked and answered, never the tool output.
     </p>
+    <Pensieve avatars={avatars} />
     <p>
       It keeps one current fact per subject. When a fact changes, the old one
       stays in the bowl with its dates, so yesterday's answer never passes for
@@ -291,6 +251,7 @@ const SoftwareFactoryPage = () => (
       record of what was approved and reviewed is never touched.
     </p>
 
+    <Footsteps />
     <h2>The Great Hall</h2>
     <p>
       The Great Hall is a small web page on my machine that shows the whole
@@ -299,7 +260,7 @@ const SoftwareFactoryPage = () => (
       there I can open any desk to see its recent work, ask it a question, or
       handle a small decision without going back to the terminal.
     </p>
-    <HallShot
+    <HallCompare
       light={require('../../assets/images/great-hall-light.avif').default}
       dark={require('../../assets/images/great-hall-dark.avif').default}
       alt="The Great Hall page. On the left, the staff table: a card for each desk with its portrait, role, status, runs, and cost, and a slim row for each background script under Behind the scenes. On the right, a Needs you panel with two items, and a feed called the Daily Prophet listing recent messages, events, and runs, with an Open PR button beside each line that names a pull request."
@@ -313,6 +274,7 @@ const SoftwareFactoryPage = () => (
       deploying stay in my terminal.
     </p>
 
+    <Footsteps />
     <h2>Closing thoughts</h2>
     <p>
       The biggest change is what I no longer chase. Scripts do the watching, fix

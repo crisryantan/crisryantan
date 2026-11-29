@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import { m, useInView } from 'motion/react'
+import { usePrefersReducedMotion } from '../ink/hooks'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -7,6 +8,7 @@ const EASE = [0.22, 1, 0.36, 1]
  * Staggered container. Wrap a list/grid in <Stagger> and each child in
  * <StaggerItem> to get a cascade as the group scrolls into view. Items animate a
  * full `transform` string so Motion runs them on the compositor (see Reveal).
+ * Under "reduce motion" the whole group is shown at once.
  */
 const Stagger = ({
   children,
@@ -20,6 +22,7 @@ const Stagger = ({
 }) => {
   const ref = useRef(null)
   const inView = useInView(ref, { once, amount })
+  const reduce = usePrefersReducedMotion()
   const MotionTag = m[as] || m.div
 
   return (
@@ -27,7 +30,7 @@ const Stagger = ({
       ref={ref}
       className={className}
       initial="hidden"
-      animate={inView ? 'visible' : 'hidden'}
+      animate={inView || reduce ? 'visible' : 'hidden'}
       variants={{
         hidden: {},
         visible: { transition: { staggerChildren: stagger, delayChildren } },

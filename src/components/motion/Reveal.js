@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import { m, useInView } from 'motion/react'
+import { usePrefersReducedMotion } from '../ink/hooks'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -41,6 +42,8 @@ const VARIANTS = {
  * Scroll-reveal wrapper — the workhorse. Animates only opacity/transform (zero CLS).
  * Uses the standalone useInView hook (IntersectionObserver) so it works regardless of
  * the LazyMotion feature bundle. `once` keeps it from re-firing on scroll-back.
+ * Under "reduce motion" the content is shown at once, wherever it is on the page
+ * (MotionProvider skips the animation itself).
  */
 const Reveal = ({
   children,
@@ -55,6 +58,7 @@ const Reveal = ({
 }) => {
   const ref = useRef(null)
   const inView = useInView(ref, { once, amount })
+  const reduce = usePrefersReducedMotion()
   const MotionTag = m[as] || m.div
 
   return (
@@ -62,7 +66,7 @@ const Reveal = ({
       ref={ref}
       className={className}
       initial="hidden"
-      animate={inView ? 'visible' : 'hidden'}
+      animate={inView || reduce ? 'visible' : 'hidden'}
       variants={VARIANTS[direction] || VARIANTS.up}
       transition={{ duration, delay, ease: EASE }}
       {...rest}

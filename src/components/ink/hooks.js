@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useInView } from 'motion/react'
+import { MotionGlobalConfig, useInView } from 'motion/react'
 
 /**
  * Shared behaviour for the site's parchment pieces (the panels in the posts and
@@ -17,12 +17,25 @@ const REDUCE_QUERY = '(prefers-reduced-motion: reduce)'
 export const wantsLessMotion = () =>
   typeof window !== 'undefined' && window.matchMedia(REDUCE_QUERY).matches
 
-// The reader's "reduce motion" setting, followed live.
+/**
+ * The reader's "reduce motion" setting, followed live.
+ *
+ * It also flips the motion library's global switch, so that while the reader
+ * asks for less motion every animation the library starts is skipped and its
+ * values jump to where they would have ended. The library's own
+ * reducedMotion="user" covers neither opacity nor the full `transform` strings
+ * this site animates, and reads the setting once. The switch is set here,
+ * before the state update, because React re-renders inside this very event:
+ * the entrances that the change triggers must already find it set.
+ */
 export const usePrefersReducedMotion = () => {
   const [reduce, setReduce] = useState(false)
   useIsoLayoutEffect(() => {
     const query = window.matchMedia(REDUCE_QUERY)
-    const update = () => setReduce(query.matches)
+    const update = () => {
+      MotionGlobalConfig.skipAnimations = query.matches
+      setReduce(query.matches)
+    }
     update()
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)

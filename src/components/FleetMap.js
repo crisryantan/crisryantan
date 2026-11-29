@@ -125,7 +125,7 @@ const ROOMS = [
     pos: 'col-start-2 row-start-4 lg:col-start-2 lg:row-start-2',
     echo: 'dungeons',
     story:
-      "Harry builds up to three tasks at once, each in its own checkout, and builds ahead on a change that's reviewed but not merged yet. A step that needs data goes down to Snape instead.",
+      'Harry builds the task, and a few can be in flight at once. A step that needs data goes down to Snape instead.',
   },
   {
     id: 'review',
@@ -135,7 +135,7 @@ const ROOMS = [
     who: ['hermione', 'moody'],
     pos: 'col-start-1 row-start-4 lg:col-start-1 lg:row-start-2',
     story:
-      'The other model family reviews every change, fresh each time, and runs the tests in a sandbox. Findings go back to Harry until it passes.',
+      'The other model family reviews every change, fresh each time, and runs the tests before trusting them. Findings go back to Harry until it passes.',
   },
   {
     id: 'lane',

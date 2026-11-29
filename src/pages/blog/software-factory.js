@@ -17,42 +17,42 @@ const desks = [
   [
     'McGonagall',
     'Chief of Staff',
-    'Sizes the work to the ask. Small asks she just answers, and a clear change becomes one task with what done looks like written as checks. Tickets my teammates file get the same sizing, and wait for my go. When I want a feature designed first, she writes the system design, and Hermione and Moody both review it before I do. A big project gets milestones on top, each made of tasks in the order they can land, and a definition of done for the whole thing. She delegates every task to Harry once I start it or approve its milestone, picks the next step after every review, tells me what each merge unblocked, and brings me only what needs me.',
+    'Turns what I ask for into work the factory can do. A small ask she just answers, a clear change becomes one task, and a big one becomes a project with a design and milestones. Tickets from my teammates go through her too. She hands each task to Harry, decides what happens next after every review, and brings me only what needs me.',
   ],
   [
     'Voldemort',
     'Systems Architect',
-    "Researches and writes the system design for the biggest projects, on the most capable model I have. Hermione and Moody review his designs like anyone else's work, and I approve them. He's the most powerful wizard in the castle, so he designs and never touches the code.",
+    "Designs the biggest projects, on the most capable model I have. Hermione and Moody review his designs, and I approve them. He's the most powerful wizard in the castle, so he designs and never touches the code.",
   ],
   [
     'Harry',
     'Senior Engineer',
-    "Builds with Codex, up to three tasks at once, each in its own checkout of the repo. Scripts commit his work and run the acceptance checks. He fixes review findings until a pass lets a script open a draft PR, and then he stays with that PR: a failing check, a merge conflict, or a comment from a teammate or a review bot comes back to him until it merges. When a task depends on one that's reviewed but not merged yet, he builds it ahead, and its PR opens once the first one lands. He can pick up a PR he didn't open, and he steps back from any PR the moment a teammate tells him to stop.",
+    "Builds the code, a few tasks at a time. He fixes what the reviewers find, opens the PR, and looks after it until it merges: failing checks, conflicts, and my teammates' comments all come back to him.",
   ],
   [
     'Hermione',
     'Staff Engineer',
-    "Reviews Codex-written code using Claude, Harry's included. Each review starts fresh with the task, the diff, the evidence, and the repo rules, and a pass covers only the commit she read. She runs the repo's tests herself in a sandbox with no credentials, and proves a suspected bug with a throwaway test before she reports it. A change to what a user sees gets opened in a browser, with before and after screenshots. After three rounds without a pass, I step in. She also checks Harry's replies to my teammates and fact-checks bot comments.",
+    'Reviews what Harry builds, with a different model family than the one that wrote it. She starts fresh every time, runs the tests herself, and nothing goes out without her pass. She also fact-checks what the review bots say.',
   ],
   [
     'Moody',
     'Security Reviewer',
-    "Reviews Claude-written code, such as changes from my own Claude sessions, using Codex, security first, under the same rules. A hook blocks any push without a pass from the other model family, mine included. He brings constant vigilance and trusts nothing he hasn't checked himself. My teammates can ask him for a review in our team chat, or with a label on the PR.",
+    "Reviews code written by Claude, my own sessions included, security first. Nothing gets pushed without a pass from the other model family. He brings constant vigilance and trusts nothing he hasn't checked himself. My teammates can ask him for a review too.",
   ],
   [
     'Ron',
     'Release Engineer',
-    'Wakes only when a PR or CI changes, and sorts each change into routine or needs-me. He also watches the deploy and release pipelines. When a build fails or gets stuck, he reads the logs and calls it real, flaky, or infra, and I decide whether to retry or roll back. After a merge, he watches it for 24 hours, and a red check pauses the project and opens a draft revert. He writes the morning PR lineup and the weekly scoreboard too: how often each landed task needed me, how long work sat waiting on me, and what slipped past review. He kept goal at school, which fits watching everything coming at the hoops.',
+    'Watches CI, deploys, and releases, and sorts every change into routine or needs-me. When a build breaks he calls it real, flaky, or infra, and he keeps an eye on each merge for a day after it lands. He writes the morning PR lineup and the weekly scoreboard. He kept goal at school, which fits watching everything coming at the hoops.',
   ],
   [
     "The Marauder's Map",
     'Patrol',
-    "A script, not a model. It watches PRs and CI, wakes Ron when something changes, and passes teammates' comments to Harry as data, not orders. Once it can prove a merged task landed, it declares mischief managed and closes it.",
+    'A script, not a model. It watches every PR and check, wakes Ron when something changes, and declares mischief managed once a merged task has landed.',
   ],
   [
     'Snape',
     'Data Analyst',
-    "Investigates data read-only, with a query attached to every number. When an alert pages the team he's on it first, posting what broke and the evidence in the alert's thread, and he remembers how each monitor has behaved before. If someone on call asks for a fix, the factory builds one and he brings back the PR. His potions book is full of corrections to the official recipe, the attitude I want from whoever reads my data.",
+    "Answers questions with data, and shows the query behind every number. When an alert pages the team he's on it first with what broke and why, he remembers how each alert has behaved before, and he brings back a fix when someone on call asks for one. His potions book is full of corrections to the official recipe, the attitude I want from whoever reads my data.",
   ],
   [
     "Dumbledore's portrait",
@@ -62,12 +62,12 @@ const desks = [
   [
     'Ollivander',
     'Model Keeper',
-    'A script, not a model. He fits each desk with a model from its family the way he fits wands, moves desks along the family when a model is down, and rechecks the sandbox before the Codex desks resume after an update. Costlier moves wait for me.',
+    'A script, not a model. He fits each desk with the right model the way he fits wands, and moves a desk to another one when its model is down. Costlier moves wait for me.',
   ],
   [
     'The house-elves',
     'Cleanup',
-    "Mostly scripts. Every night they clear out what's gone stale: old owls, logs, run folders, drafts nobody started, and facts no desk uses anymore. Like the real ones, they work while the castle sleeps.",
+    "Mostly scripts. Every night they clear out what's gone stale, so the factory doesn't fill up with old messages, logs, and drafts. Like the real ones, they work while the castle sleeps.",
   ],
 ]
 

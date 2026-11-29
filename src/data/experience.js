@@ -12,10 +12,10 @@ const experience = [
     period: 'Feb 2026 - Present',
     bullets: [
       <>
-        Led a checkout speed feature from design through a staged rollout to 34
-        partners. On the first three at full rollout,{' '}
-        <strong>median SDK time to interactive fell 27-76%</strong> and{' '}
-        <strong>revenue per session rose 4.0-5.7%</strong>.
+        Led a checkout speed feature from design through a staged partner
+        rollout. <strong>Median SDK time to interactive fell 27-76%</strong> and{' '}
+        <strong>revenue per session rose 4-6%</strong> for fully onboarded
+        partners.
       </>,
       <>
         Cut SDK{' '}
@@ -24,9 +24,10 @@ const experience = [
       </>,
       <>
         Shipped <strong>automatic button and link click tracking</strong> in the
-        mParticle Web SDK, switched on for 300+ partner sites with no partner
-        code. On two partners it raised the share of early offers used from
-        under 60% to nearly 80%, with 12% fewer calls.
+        mParticle Web SDK, on by default with no partner code. It opens a{' '}
+        <strong>new stream of shopper intent for the Rokt Brain</strong>: cart,
+        checkout and payment signals, 64% tied to a known shopper, with checkout
+        intent seen about two minutes before 96% of orders.
       </>,
       <>
         Moved the web SDK's offer-selection path onto the platform's{' '}

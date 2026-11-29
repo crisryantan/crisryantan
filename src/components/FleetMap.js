@@ -64,7 +64,7 @@ const ROOMS = [
     who: ['me'],
     pos: 'col-start-1 row-start-1 lg:col-start-1 lg:row-start-1',
     story:
-      'Every job starts with me saying what I want in plain words. There is no ticket template to fill in.',
+      "Every job starts as plain words: mine, or a teammate's labelled issue that waits for my go. There is no ticket template to fill in.",
   },
   {
     id: 'mcg',
@@ -125,7 +125,7 @@ const ROOMS = [
     pos: 'col-start-2 row-start-4 lg:col-start-2 lg:row-start-2',
     echo: 'dungeons',
     story:
-      'Harry builds one task at a time in his own checkout, and scripts commit his work and run the checks. A step that needs data goes down to Snape instead.',
+      "Harry builds up to three tasks at once, each in its own checkout, and builds ahead on a change that's reviewed but not merged yet. A step that needs data goes down to Snape instead.",
   },
   {
     id: 'review',
@@ -135,7 +135,7 @@ const ROOMS = [
     who: ['hermione', 'moody'],
     pos: 'col-start-1 row-start-4 lg:col-start-1 lg:row-start-2',
     story:
-      'The other model family reviews every change, fresh each time. Findings go back to Harry until it passes.',
+      'The other model family reviews every change, fresh each time, and runs the tests in a sandbox. Findings go back to Harry until it passes.',
   },
   {
     id: 'lane',
@@ -145,7 +145,7 @@ const ROOMS = [
     who: ['script'],
     pos: 'col-start-1 row-start-5 lg:col-start-1 lg:row-start-3',
     story:
-      'Each change is sorted by risk. The lowest-risk lane can merge on its own once it has earned that, and anything riskier stays mine.',
+      'Each change is sorted by risk, by rules my team can read and change in the repo. The lowest-risk lane can merge on its own once it has earned that, and anything riskier stays mine.',
   },
   {
     id: 'merge',
@@ -155,7 +155,7 @@ const ROOMS = [
     who: ['me'],
     pos: 'col-start-2 row-start-5 lg:col-start-2 lg:row-start-3',
     story:
-      'A clean, reviewed change gets merged: by me, by an agent, or by the line itself for the lowest-risk lane.',
+      'Harry keeps his PR green until then. A clean, reviewed change gets merged: by me, by an agent, or by the line itself for the lowest-risk lane.',
   },
   {
     id: 'watch',

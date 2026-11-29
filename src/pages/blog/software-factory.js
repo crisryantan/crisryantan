@@ -17,7 +17,7 @@ const desks = [
   [
     'McGonagall',
     'Chief of Staff',
-    'Sizes the work to the ask. Small asks she just answers, and a clear change becomes one task with what done looks like written as checks. When I want a feature designed first, she writes the system design, and Hermione and Moody both review it before I do. A big project gets milestones on top, each made of tasks in the order they can land, and a definition of done for the whole thing. She delegates every task to Harry once I start it or approve its milestone, picks the next step after every review, tells me what each merge unblocked, and brings me only what needs me.',
+    'Sizes the work to the ask. Small asks she just answers, and a clear change becomes one task with what done looks like written as checks. Tickets my teammates file get the same sizing, and wait for my go. When I want a feature designed first, she writes the system design, and Hermione and Moody both review it before I do. A big project gets milestones on top, each made of tasks in the order they can land, and a definition of done for the whole thing. She delegates every task to Harry once I start it or approve its milestone, picks the next step after every review, tells me what each merge unblocked, and brings me only what needs me.',
   ],
   [
     'Voldemort',
@@ -27,22 +27,22 @@ const desks = [
   [
     'Harry',
     'Senior Engineer',
-    "Builds one task at a time with Codex, in his own checkout of the repo. Scripts commit his work and run the acceptance checks. He fixes review findings until a pass lets a script open a draft PR, and he handles my teammates' comments on his PRs too.",
+    "Builds with Codex, up to three tasks at once, each in its own checkout of the repo. Scripts commit his work and run the acceptance checks. He fixes review findings until a pass lets a script open a draft PR, and then he stays with that PR: a failing check, a merge conflict, or a comment from a teammate or a review bot comes back to him until it merges. When a task depends on one that's reviewed but not merged yet, he builds it ahead, and its PR opens once the first one lands. He can pick up a PR he didn't open, and he steps back from any PR the moment a teammate tells him to stop.",
   ],
   [
     'Hermione',
     'Staff Engineer',
-    "Reviews Codex-written code using Claude, Harry's included. Each review starts fresh with the task, the diff, the evidence, and the repo rules, and a pass covers only the commit she read. After three rounds without a pass, I step in. She also checks Harry's replies to my teammates and fact-checks bot comments.",
+    "Reviews Codex-written code using Claude, Harry's included. Each review starts fresh with the task, the diff, the evidence, and the repo rules, and a pass covers only the commit she read. She runs the repo's tests herself in a sandbox with no credentials, and proves a suspected bug with a throwaway test before she reports it. A change to what a user sees gets opened in a browser, with before and after screenshots. After three rounds without a pass, I step in. She also checks Harry's replies to my teammates and fact-checks bot comments.",
   ],
   [
     'Moody',
     'Security Reviewer',
-    "Reviews Claude-written code, such as changes from my own Claude sessions, using Codex, security first, under the same rules. A hook blocks any push without a pass from the other model family, mine included. He brings constant vigilance and trusts nothing he hasn't checked himself. My teammates can ask him for a review in our team chat too.",
+    "Reviews Claude-written code, such as changes from my own Claude sessions, using Codex, security first, under the same rules. A hook blocks any push without a pass from the other model family, mine included. He brings constant vigilance and trusts nothing he hasn't checked himself. My teammates can ask him for a review in our team chat, or with a label on the PR.",
   ],
   [
     'Ron',
     'Release Engineer',
-    'Wakes only when a PR or CI changes, and sorts each change into routine or needs-me. He also watches the deploy and release pipelines. When a build fails or gets stuck, he reads the logs and calls it real, flaky, or infra, and I decide whether to retry or roll back. After a merge, he watches it for 24 hours, and a red check pauses the project and opens a draft revert. He writes the morning PR lineup and the weekly scoreboard too. He kept goal at school, which fits watching everything coming at the hoops.',
+    'Wakes only when a PR or CI changes, and sorts each change into routine or needs-me. He also watches the deploy and release pipelines. When a build fails or gets stuck, he reads the logs and calls it real, flaky, or infra, and I decide whether to retry or roll back. After a merge, he watches it for 24 hours, and a red check pauses the project and opens a draft revert. He writes the morning PR lineup and the weekly scoreboard too: how often each landed task needed me, how long work sat waiting on me, and what slipped past review. He kept goal at school, which fits watching everything coming at the hoops.',
   ],
   [
     "The Marauder's Map",
@@ -57,7 +57,7 @@ const desks = [
   [
     "Dumbledore's portrait",
     'Knowledge Manager',
-    "Reviews the day each weeknight and keeps the factory's memory up to date.",
+    "Reviews the day each weeknight and keeps the factory's memory up to date: what every desk knows, and why each rule exists.",
   ],
   [
     'Ollivander',
@@ -178,6 +178,13 @@ const SoftwareFactoryPage = () => (
       only the context it needs, and no agent reviews its own work.
     </p>
     <p>
+      Work comes in through whichever door is nearest: my own words, a label on
+      an issue or a PR, or a message in our team chat. New tickets get sorted
+      into build it, split it, ask me, or leave it for later. When an agent hits
+      a real question, it writes down the options and the one it would pick,
+      parks that one task, and everything else keeps moving.
+    </p>
+    <p>
       In a factory, code stops being something I write by hand and becomes what
       the factory produces: the intent goes in as a written spec, agents turn it
       into changes, and checks decide whether each change is good enough to move
@@ -243,6 +250,12 @@ const SoftwareFactoryPage = () => (
       repos never get them.
     </p>
     <p>
+      The Pensieve also remembers why the factory is the way it is. Every check,
+      lesson, and line in a reviewer's brief links back to the mistake that
+      caused it. I can ask why a rule exists, whether the mistake it was meant
+      to stop ever came back, and which rules nothing has needed in months.
+    </p>
+    <p>
       A lake goes stale if nobody tends it. Every night the house-elves clear
       out what's no longer useful: old owls, session extracts, logs, finished
       run folders, drafts nobody started, and facts no desk uses anymore. Facts
@@ -270,17 +283,18 @@ const SoftwareFactoryPage = () => (
       Each desk's page also has a conversation box, so I can ask Ron why a build
       stopped, hand Harry a task, or send Moody a PR to review, and the answer
       lands right there. The page only queues what I send, and the factory's own
-      jobs carry it out through the same checks as everywhere else. Merging and
-      deploying stay in my terminal.
+      jobs carry it out through the same checks as everywhere else. The page
+      itself never merges or deploys anything.
     </p>
 
     <Footsteps />
     <h2>Closing thoughts</h2>
     <p>
-      The biggest change is what I no longer chase. Scripts do the watching, fix
-      rounds start on their own, and a broken build reaches me already called
-      real, flaky, or infra. Teammates get a review without waiting for
-      someone's afternoon to free up.
+      The biggest change is what I no longer chase. Scripts do the watching. An
+      approved milestone starts its own tasks, fix rounds start on their own,
+      and the lowest-risk changes merge without me. A broken build reaches me
+      already called real, flaky, or infra. Teammates get a review without
+      waiting for someone's afternoon to free up.
     </p>
     <p>
       Review the factory, not the code. When a change comes out wrong, the quick
@@ -289,7 +303,9 @@ const SoftwareFactoryPage = () => (
       So I ask why the factory let it through and fix that instead: a job file
       that never said what done looks like, a check nobody wrote, a reviewer
       never told what to look for. That fix lands on every build after it. Most
-      of my factory was built this way, one escaped mistake at a time.
+      of my factory was built this way, one escaped mistake at a time. Its
+      newest upgrades come down the same line as any other project: designed,
+      reviewed, built, and checked by the factory itself.
     </p>
     <p>
       The time the factory gives back goes to impact: deciding what each change

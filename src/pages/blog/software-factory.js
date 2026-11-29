@@ -47,7 +47,7 @@ const desks = [
   [
     "The Marauder's Map",
     'Patrol',
-    'A script, not a model. It watches every PR and check, wakes Ron when something changes, and declares mischief managed once a merged task has landed.',
+    'Watches every PR and check, wakes Ron when something changes, and declares mischief managed once a merged task has landed.',
   ],
   [
     'Snape',
@@ -62,12 +62,12 @@ const desks = [
   [
     'Ollivander',
     'Model Keeper',
-    'A script, not a model. He fits each desk with the right model the way he fits wands, and moves a desk to another one when its model is down. Costlier moves wait for me.',
+    'Fits each desk with the right model the way he fits wands, and moves a desk to another one when its model is down. Costlier moves wait for me.',
   ],
   [
     'The house-elves',
     'Cleanup',
-    "Mostly scripts. Every night they clear out what's gone stale, so the factory doesn't fill up with old messages, logs, and drafts. Like the real ones, they work while the castle sleeps.",
+    "Every night they clear out what's gone stale, so the factory doesn't fill up with old messages, logs, and drafts. Like the real ones, they work while the castle sleeps.",
   ],
 ]
 

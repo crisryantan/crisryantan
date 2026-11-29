@@ -114,7 +114,7 @@ const ROOMS = [
     who: ['script'],
     pos: 'col-start-2 row-start-3 lg:col-start-3 lg:row-start-2',
     story:
-      'A script, not a model. It starts each step as soon as the steps it depends on have landed.',
+      'The Express starts each step as soon as the steps it depends on have landed.',
   },
   {
     id: 'build',
@@ -190,7 +190,7 @@ const SIDE = [
     detail: 'watches every PR and check',
     who: ['map'],
     story:
-      'A script, not a model. It watches PRs and CI, wakes Ron when something changes, and closes a task once it can prove the merge landed.',
+      'The Map watches PRs and CI, wakes Ron when something changes, and closes a task once it can prove the merge landed.',
   },
   {
     id: 'dungeons',

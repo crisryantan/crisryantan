@@ -8,6 +8,7 @@ import About from '../components/sections/About'
 import Experience from '../components/sections/Experience'
 import BlogPreview from '../components/sections/BlogPreview'
 import Contact from '../components/sections/Contact'
+import Footsteps from '../components/ink/Footsteps'
 
 const HomePage = () => (
   <Layout>
@@ -15,8 +16,11 @@ const HomePage = () => (
     <Hero />
     <StatsStrip />
     <About />
+    <Footsteps className="hp-steps-page" />
     <Experience />
+    <Footsteps className="hp-steps-page" />
     <BlogPreview />
+    <Footsteps className="hp-steps-page" />
     <Contact />
   </Layout>
 )

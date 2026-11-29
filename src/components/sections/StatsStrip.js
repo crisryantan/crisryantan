@@ -21,7 +21,7 @@ const StatsStrip = () => (
       >
         {stats.map((s) => (
           <StaggerItem key={s.label} className="text-center">
-            <p className="text-4xl font-black text-blitz-accent md:text-5xl">
+            <p className="font-display text-5xl text-blitz-accent md:text-6xl">
               <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
             </p>
             <p className="mt-2 text-sm text-blitz-charcoal/70">{s.label}</p>

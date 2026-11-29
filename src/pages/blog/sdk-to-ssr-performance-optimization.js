@@ -1,6 +1,39 @@
 import React from 'react'
 import ArticleLayout from '../../components/ArticleLayout'
 import CountUp from '../../components/motion/CountUp'
+import Ledger from '../../components/ink/Ledger'
+import Note from '../../components/ink/Note'
+import Tally from '../../components/ink/Tally'
+import Waterfall from '../../components/ink/Waterfall'
+import DeferRace from '../../components/posts/DeferRace'
+
+// "Five users at 100ms each", one after another and then all at once.
+const USERS = [1, 2, 3, 4, 5]
+const LOOP_RUNS = [
+  {
+    label: 'for...of with await',
+    total: 500,
+    rows: USERS.map((n) => ({
+      name: `user ${n}`,
+      kind: 'network',
+      start: (n - 1) * 100,
+      ms: 100,
+      text: '',
+    })),
+  },
+  {
+    label: 'Promise.all',
+    total: 100,
+    note: '(limited by the slowest)',
+    rows: USERS.map((n) => ({
+      name: `user ${n}`,
+      kind: 'network',
+      start: 0,
+      ms: 100,
+      text: '',
+    })),
+  },
+]
 
 const WebPerformancePage = () => {
   return (
@@ -62,11 +95,8 @@ const WebPerformancePage = () => {
         timing that's immune to system clock adjustments.
       </p>
 
-      <div className="bg-blitz-accent/5 border-l-4 border-blitz-accent p-6 my-8">
-        <p className="font-semibold text-blitz-charcoal mb-2">
-          Key Insight: Choose Your Timer Wisely
-        </p>
-        <ul className="space-y-2 text-sm">
+      <Note title="Key Insight: Choose Your Timer Wisely">
+        <ul>
           <li>
             <strong>Use Date.now()</strong> when measuring across different
             contexts (iframes, workers, multiple browser tabs)
@@ -80,7 +110,7 @@ const WebPerformancePage = () => {
             DevTools and the Performance API
           </li>
         </ul>
-      </div>
+      </Note>
 
       <h3>Collecting Production Timing Data</h3>
 
@@ -116,22 +146,18 @@ const WebPerformancePage = () => {
         came down to roughly 700ms:
       </p>
 
-      <div className="bg-gradient-to-r from-blitz-accent/10 to-blitz-soft/10 border border-blitz-accent/20 p-8 rounded-lg my-8">
-        <p className="text-2xl font-bold text-blitz-primary mb-4">
-          Observed page load: 2.2s → ~700ms
-        </p>
-        <p className="text-lg">
-          <strong>
-            <CountUp value={68} suffix="% faster to meaningful content" />
-          </strong>
-        </p>
-        <p className="text-sm text-blitz-charcoal/70 mt-3">
-          To be precise about what moved: parallelizing queries cut actual
-          loader time, and deferring the slowest query behind skeleton UI cut
-          the time users wait to see the page. The slow query itself still takes
-          as long as it always did. More on that distinction below.
-        </p>
-      </div>
+      <Tally
+        title="Observed page load: 2.2s → ~700ms"
+        stats={[
+          { value: '2.2s', label: 'Before' },
+          { value: '~700ms', label: 'After the three patterns' },
+          {
+            value: <CountUp value={68} suffix="%" />,
+            label: 'faster to meaningful content',
+          },
+        ]}
+        footnote="To be precise about what moved: parallelizing queries cut actual loader time, and deferring the slowest query behind skeleton UI cut the time users wait to see the page. The slow query itself still takes as long as it always did. More on that distinction below."
+      />
 
       <p>
         These aren't exotic tricks. They're patterns recommended by the Remix
@@ -218,6 +244,15 @@ const results = await Promise.all(
 )
 // 5 users in parallel → 100ms total (limited by slowest)`}
       </pre>
+
+      <Waterfall
+        title="Five requests, 100ms each"
+        subtitle="One after another, then all at once"
+        runs={LOOP_RUNS}
+        scale={500}
+        slow={6}
+        legend={[{ kind: 'network', label: 'A request in flight' }]}
+      />
 
       <p>
         Two related traps: chaining multiple <code>Promise.all</code> batches
@@ -327,6 +362,8 @@ const results = await Promise.all(
         background."
       </blockquote>
 
+      <DeferRace />
+
       <p>
         This distinction matters. Deferring a slow query changes your{' '}
         <strong>First Contentful Paint</strong>, when users see meaningful
@@ -374,40 +411,42 @@ const results = await Promise.all(
         URL parameters:
       </p>
 
-      <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
-        <thead>
-          <tr className="bg-blitz-charcoal/5">
-            <th className="border border-blitz-charcoal/20 p-3 text-left">
-              Scenario
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-left">
-              Defer Works?
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Initial page load
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3">✅ Yes</td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Navigate to different route
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3">✅ Yes</td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Change filters/date on same route
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3">
-              ❌ No (waits for all data)
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <Ledger>
+        <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
+          <thead>
+            <tr className="bg-blitz-charcoal/5">
+              <th className="border border-blitz-charcoal/20 p-3 text-left">
+                Scenario
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-left">
+                Defer Works?
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Initial page load
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3">✅ Yes</td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Navigate to different route
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3">✅ Yes</td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Change filters/date on same route
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3">
+                ❌ No (waits for all data)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Ledger>
 
       <p>
         In practice this is livable: defer still helps on initial loads and

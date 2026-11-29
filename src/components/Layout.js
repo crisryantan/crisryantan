@@ -102,6 +102,15 @@ const mobileItemVariants = {
   open: { opacity: 1, x: 0 },
 }
 
+// With no JavaScript, the pieces that need it step aside, and everything a
+// control would have switched between is shown at once.
+const withoutScript =
+  '.hp-live-only{display:none!important}' +
+  '.hp-roster .hp-desk,.hp-tab{display:grid!important}' +
+  '.hp-roster .hp-desk~.hp-desk,.hp-tab~.hp-tab{margin-top:1.1rem;' +
+  'padding-top:1.1rem;border-top:1px dashed rgb(var(--blitz-primary)/.35)}' +
+  '.hp-spectrum-list{opacity:1!important}'
+
 const Layout = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -139,6 +148,9 @@ const Layout = ({ children }) => {
 
   return (
     <div className="castle min-h-[100svh]">
+      <noscript>
+        <style dangerouslySetInnerHTML={{ __html: withoutScript }} />
+      </noscript>
       {/* Navigation */}
       {/* A full `transform` string so Motion runs the hide/show on the compositor;
           it fires mid-scroll, where a main-thread `y` animation stutters. */}

@@ -7,6 +7,7 @@ import Seo from './SEO'
 import Reveal from './motion/Reveal'
 import ReadingProgress from './motion/ReadingProgress'
 import Footsteps from './ink/Footsteps'
+import { wandLight } from './ink/hooks'
 import blogPosts from '../data/blog'
 
 const slugify = (text) =>
@@ -140,7 +141,11 @@ const ArticleLayout = ({
       <ReadingProgress />
       <Themed theme={theme}>
         {/* Header */}
-        <header className="bg-gradient-subtle pt-32 pb-12">
+        <header
+          className="hp-lit bg-gradient-subtle pt-32 pb-12"
+          onPointerMove={wandLight}
+        >
+          <span className="fm-glow" aria-hidden="true" />
           <div className="max-width-container section-padding">
             {/* Match the prose column width/edge: 6xl rail minus the 15rem TOC + 3rem gap */}
             <div className="mx-auto max-w-6xl lg:pr-[18rem]">
@@ -355,7 +360,11 @@ const ArticleLayout = ({
               )}
 
               {/* CTA */}
-              <Reveal className="mt-16 rounded-2xl bg-gradient-subtle p-8 text-center ring-1 ring-blitz-lavender/20 md:p-12">
+              <Reveal
+                className="fm hp-card mt-16 p-8 text-center md:p-12"
+                onPointerMove={wandLight}
+              >
+                <span className="fm-glow" aria-hidden="true" />
                 <h2 className="mb-3 text-2xl font-bold text-blitz-primary md:text-3xl">
                   Enjoyed this article?
                 </h2>

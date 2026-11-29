@@ -1,6 +1,9 @@
 import React from 'react'
 import ArticleLayout from '../../components/ArticleLayout'
 import CountUp from '../../components/motion/CountUp'
+import Checklist from '../../components/ink/Checklist'
+import Tally from '../../components/ink/Tally'
+import Comparisons from '../../components/posts/Comparisons'
 
 const MeasuringEngineeringImpactPage = () => {
   return (
@@ -37,6 +40,8 @@ const MeasuringEngineeringImpactPage = () => {
         The goal was similar across the work, but each comparison supported a
         different claim.
       </p>
+
+      <Comparisons />
 
       <h2>Start with the question you need to answer</h2>
 
@@ -137,36 +142,25 @@ const MeasuringEngineeringImpactPage = () => {
         result.
       </p>
 
-      <div className="bg-gradient-to-r from-blitz-accent/10 to-blitz-soft/10 border border-blitz-accent/20 p-8 rounded-lg my-8">
-        <div className="grid md:grid-cols-3 gap-6">
-          <div>
-            <p className="text-3xl font-bold text-blitz-accent">
-              <CountUp value={11} prefix="−" suffix="%" />
-            </p>
-            <p className="text-sm text-blitz-charcoal/70">
-              Median SDK time to interactive from the startup work (12% at p95)
-            </p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold text-blitz-accent">
-              <CountUp value={46} prefix="−" suffix="%" />
-            </p>
-            <p className="text-sm text-blitz-charcoal/70">
-              Median SDK time to interactive from the separate feature, average
-              of three partners (27% to 76%)
-            </p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold text-blitz-accent">
-              <CountUp value={4.8} decimals={1} prefix="+" suffix="%" />
-            </p>
-            <p className="text-sm text-blitz-charcoal/70">
-              Revenue from the same feature, average of the same three partners
-              (+4.0% to +5.7%)
-            </p>
-          </div>
-        </div>
-      </div>
+      <Tally
+        stats={[
+          {
+            value: <CountUp value={11} prefix="−" suffix="%" />,
+            label:
+              'Median SDK time to interactive from the startup work (12% at p95)',
+          },
+          {
+            value: <CountUp value={46} prefix="−" suffix="%" />,
+            label:
+              'Median SDK time to interactive from the separate feature, average of three partners (27% to 76%)',
+          },
+          {
+            value: <CountUp value={4.8} decimals={1} prefix="+" suffix="%" />,
+            label:
+              'Revenue from the same feature, average of the same three partners (+4.0% to +5.7%)',
+          },
+        ]}
+      />
 
       <p>
         Breaking revenue into its parts helped explain the gains. For the
@@ -197,29 +191,26 @@ const MeasuringEngineeringImpactPage = () => {
 
       <p>Before interpreting outcomes, I check:</p>
 
-      <ul className="space-y-3 my-6">
-        <li>
-          <strong>Did we record both groups before anything could fail?</strong>{' '}
-          Starting from successful timing records can leave out the very
-          sessions the change affects.
-        </li>
-        <li>
-          <strong>How many sessions reach the measurement?</strong> A version
-          can look faster if its slowest loads fail before producing a timing
-          event.
-        </li>
-        <li>
-          <strong>
-            Does the observed split match the intended allocation?
-          </strong>{' '}
-          An unexplained imbalance needs investigation.
-        </li>
-        <li>
-          <strong>Are the builds and eligibility rules correct?</strong> Cached
-          versions and traffic that should have been excluded can change who
-          ends up in each group.
-        </li>
-      </ul>
+      <Checklist
+        items={[
+          {
+            title: 'Did we record both groups before anything could fail?',
+            text: 'Starting from successful timing records can leave out the very sessions the change affects.',
+          },
+          {
+            title: 'How many sessions reach the measurement?',
+            text: 'A version can look faster if its slowest loads fail before producing a timing event.',
+          },
+          {
+            title: 'Does the observed split match the intended allocation?',
+            text: 'An unexplained imbalance needs investigation.',
+          },
+          {
+            title: 'Are the builds and eligibility rules correct?',
+            text: 'Cached versions and traffic that should have been excluded can change who ends up in each group.',
+          },
+        ]}
+      />
 
       <p>
         These checks affect what the outcome means. If fewer shoppers abandon
@@ -268,9 +259,7 @@ const MeasuringEngineeringImpactPage = () => {
         for acting into the pull request before results exist.
       </p>
 
-      <p>
-        I also turned the workflow into two Claude Skills.
-      </p>
+      <p>I also turned the workflow into two Claude Skills.</p>
 
       <p>
         <code>ab-setup</code> starts with the proposed change and its metric,

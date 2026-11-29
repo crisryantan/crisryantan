@@ -5,12 +5,17 @@ import { useInkReveal } from './hooks'
  * A short trail of footprints between two sections of the post, walking in
  * when it scrolls into view. Decoration only.
  */
-const Footsteps = ({ count = 9 }) => {
+const Footsteps = ({ count = 9, className = '' }) => {
   const ref = useRef(null)
   const { state } = useInkReveal(ref, 0.6)
   const prints = Array.from({ length: count }, (_, n) => n)
   return (
-    <div ref={ref} className="hp-steps" data-state={state} aria-hidden="true">
+    <div
+      ref={ref}
+      className={`hp-steps ${className}`}
+      data-state={state}
+      aria-hidden="true"
+    >
       <svg viewBox={`0 0 ${count * 24 + 12} 28`} width={count * 24 + 12}>
         {prints.map((n) => (
           <g

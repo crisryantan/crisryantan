@@ -4,6 +4,7 @@ import { m } from 'motion/react'
 import Reveal from '../motion/Reveal'
 import Stagger, { StaggerItem } from '../motion/Stagger'
 import blogPosts from '../../data/blog'
+import { wandLight } from '../ink/hooks'
 
 const BlogPreview = () => (
   <section id="blog" className="py-20 bg-gradient-subtle">
@@ -23,10 +24,12 @@ const BlogPreview = () => (
         {blogPosts.map((post) => (
           <StaggerItem key={post.id} className="h-full">
             <m.article
-              className="card-minimal group flex h-full flex-col p-6 transition-shadow hover:shadow-soft"
+              className="fm hp-card group flex h-full flex-col p-6"
+              onPointerMove={wandLight}
               whileHover={{ y: -6 }}
               transition={{ type: 'spring', stiffness: 300, damping: 24 }}
             >
+              <span className="fm-glow" aria-hidden="true" />
               <div className="mb-3 flex items-center text-sm text-blitz-charcoal/60">
                 <time>{post.date}</time>
                 <span className="mx-2">•</span>

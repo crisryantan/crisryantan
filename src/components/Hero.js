@@ -4,6 +4,8 @@ import { StaticImage } from 'gatsby-plugin-image'
 import { m } from 'motion/react'
 import AuroraBackground from './motion/AuroraBackground'
 import MagneticButton from './motion/MagneticButton'
+import Candles from './ink/Candles'
+import { wandLight } from './ink/hooks'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -34,8 +36,13 @@ const avatarVariants = {
 
 const Hero = () => {
   return (
-    <section className="hero-timeline relative overflow-hidden bg-gradient-subtle pt-32 pb-20 md:pt-40 md:pb-28">
+    <section
+      className="hero-timeline hp-lit overflow-hidden bg-gradient-subtle pt-32 pb-20 md:pt-40 md:pb-28"
+      onPointerMove={wandLight}
+    >
       <AuroraBackground />
+      <Candles />
+      <span className="fm-glow" aria-hidden="true" />
 
       {/* Parallax-out is a scroll-driven CSS animation (global.css), not JS */}
       <div className="hero-parallax max-width-container section-padding">
@@ -47,7 +54,7 @@ const Hero = () => {
         >
           {/* Avatar */}
           <m.div variants={avatarVariants} className="relative">
-            <div className="h-32 w-32 overflow-hidden rounded-full shadow-soft ring-4 ring-blitz-lavender/30 md:h-40 md:w-40">
+            <div className="hp-gilt h-32 w-32 overflow-hidden rounded-full md:h-40 md:w-40">
               <StaticImage
                 src="../assets/images/avatar.jpg"
                 alt="Cris Ryan Tan"

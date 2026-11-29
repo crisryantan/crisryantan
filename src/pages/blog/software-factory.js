@@ -109,14 +109,6 @@ const shortNames = {
   'The house-elves': 'The elves',
 }
 
-// With no JavaScript, the pieces that need it step aside and the roster lists
-// every desk.
-const withoutScript =
-  '.hp-live-only{display:none!important}' +
-  '.hp-roster .hp-desk{display:grid!important}' +
-  '.hp-roster .hp-desk~.hp-desk{margin-top:1.1rem;padding-top:1.1rem;' +
-  'border-top:1px dashed rgb(var(--blitz-primary)/.35)}'
-
 const SoftwareFactoryPage = () => (
   <ArticleLayout
     title={title}
@@ -142,9 +134,6 @@ const SoftwareFactoryPage = () => (
       Over the summer I averaged about 90 GitHub contributions a week. Since the
       factory went live in October, it's been about 380.
     </p>
-    <noscript>
-      <style dangerouslySetInnerHTML={{ __html: withoutScript }} />
-    </noscript>
     <WeeklyJump
       before={{ label: 'Over the summer', value: 90 }}
       after={{ label: 'Since the factory went live in October', value: 380 }}

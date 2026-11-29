@@ -4,6 +4,7 @@ import Reveal from '../motion/Reveal'
 import Stagger, { StaggerItem } from '../motion/Stagger'
 import CheckIcon from '../CheckIcon'
 import experience from '../../data/experience'
+import { wandLight } from '../ink/hooks'
 
 const Experience = () => (
   <section id="experience" className="py-20 bg-gradient-subtle">
@@ -23,10 +24,12 @@ const Experience = () => (
         {experience.map((job) => (
           <StaggerItem key={`${job.company}-${job.period}`}>
             <m.div
-              className="card p-8 transition-shadow hover:shadow-hover"
+              className="fm hp-card p-8"
+              onPointerMove={wandLight}
               whileHover={{ y: -6 }}
               transition={{ type: 'spring', stiffness: 300, damping: 24 }}
             >
+              <span className="fm-glow" aria-hidden="true" />
               <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
                   <h3 className="text-2xl font-semibold text-blitz-primary">

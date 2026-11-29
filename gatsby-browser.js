@@ -5,5 +5,6 @@
  */
 
 import './src/styles/global.css'
+import './src/styles/ink.css'
 
 export { wrapRootElement, wrapPageElement } from './gatsby-wrappers'

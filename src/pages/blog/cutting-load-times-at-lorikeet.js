@@ -1,16 +1,53 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { Link } from 'gatsby'
-import { m, useInView } from 'motion/react'
 import ArticleLayout from '../../components/ArticleLayout'
 import CountUp from '../../components/motion/CountUp'
 import BeforeAfterBars from '../../components/motion/BeforeAfterBars'
+import Ledger from '../../components/ink/Ledger'
+import Note from '../../components/ink/Note'
+import Panel from '../../components/ink/Panel'
+import Tally from '../../components/ink/Tally'
+import Waterfall from '../../components/ink/Waterfall'
+
+// The two HAR captures, in milliseconds from the moment the widget opens.
+const PRELOAD_RUNS = [
+  {
+    label: 'Without Preload',
+    total: 1242,
+    note: 'to ready',
+    rows: [
+      { name: '/widget', kind: 'nav', start: 0, ms: 362, text: '362ms' },
+      { name: '/tickets', kind: 'nav', start: 362, ms: 270, text: '270ms' },
+      {
+        name: '13 assets',
+        kind: 'network',
+        start: 362,
+        ms: 880,
+        text: '~880ms',
+      },
+    ],
+  },
+  {
+    label: 'With Preload',
+    total: 769,
+    note: 'to ready',
+    win: '(38% faster)',
+    rows: [
+      { name: '/widget', kind: 'nav', start: 0, ms: 328, text: '328ms' },
+      { name: '/tickets', kind: 'nav', start: 328, ms: 296, text: '296ms' },
+      {
+        name: '11 assets',
+        kind: 'cache',
+        start: 328,
+        ms: 0,
+        text: '0ms (cached)',
+      },
+      { name: '2 assets', kind: 'network', start: 328, ms: 95, text: '~95ms' },
+    ],
+  },
+]
 
 const CuttingLoadTimesAtLorikeetPage = () => {
-  // Drive the waterfall bars from a controlled animate prop (whileInView doesn't
-  // fire its entrance under LazyMotion); one observer for the whole diagram.
-  const waterfallRef = useRef(null)
-  const waterfallIn = useInView(waterfallRef, { once: true, amount: 0.3 })
-
   return (
     <ArticleLayout
       title="Compression, Preloading, and Tree-Shaking: Cutting Load Times by 75% at Lorikeet"
@@ -49,45 +86,28 @@ const CuttingLoadTimesAtLorikeetPage = () => {
         of the parts, and that compounding is the real story here.
       </p>
 
-      <div className="bg-gradient-to-r from-blitz-accent/10 to-blitz-soft/10 border border-blitz-accent/20 p-8 rounded-lg my-8">
-        <p className="text-xl font-semibold text-blitz-primary mb-4">
-          Combined Results
-        </p>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div>
-            <p className="text-3xl font-bold text-blitz-accent">
-              <CountUp value={75} suffix="%" />
-            </p>
-            <p className="text-sm text-blitz-charcoal/70">
-              Web app cold load reduction (1.56 MB to 392 KB)
-            </p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold text-blitz-accent">
-              <CountUp value={681} suffix="ms" />
-            </p>
-            <p className="text-sm text-blitz-charcoal/70">
-              Chat widget time-to-ready (down from 1.24s)
-            </p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold text-blitz-accent">
-              1.81 MB to 795 KB
-            </p>
-            <p className="text-sm text-blitz-charcoal/70">
-              Chat widget cold load transfer (56% reduction)
-            </p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold text-blitz-accent">
-              <CountUp value={630} suffix="KB" />
-            </p>
-            <p className="text-sm text-blitz-charcoal/70">
-              Trimmed from chat bundles via tree-shaking
-            </p>
-          </div>
-        </div>
-      </div>
+      <Tally
+        title="Combined Results"
+        stats={[
+          {
+            value: <CountUp value={75} suffix="%" />,
+            label: 'Web app cold load reduction (1.56 MB to 392 KB)',
+          },
+          {
+            value: <CountUp value={681} suffix="ms" />,
+            label: 'Chat widget time-to-ready (down from 1.24s)',
+          },
+          {
+            value: '1.81 MB to 795 KB',
+            long: true,
+            label: 'Chat widget cold load transfer (56% reduction)',
+          },
+          {
+            value: <CountUp value={630} suffix="KB" />,
+            label: 'Trimmed from chat bundles via tree-shaking',
+          },
+        ]}
+      />
 
       <p>
         For context on what these numbers mean in practice: the chat widget is
@@ -146,52 +166,54 @@ const CuttingLoadTimesAtLorikeetPage = () => {
         compressing and which were not:
       </p>
 
-      <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
-        <thead>
-          <tr className="bg-blitz-charcoal/5">
-            <th className="border border-blitz-charcoal/20 p-3 text-left">
-              Layer
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-left">
-              Compression
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              CDN static assets
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-red-600 font-medium">
-              Disabled
-            </td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              NestJS API server
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-red-600 font-medium">
-              No middleware
-            </td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Remix SSR apps
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-red-600 font-medium">
-              No middleware
-            </td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              GKE L7 load balancer
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-green-600 font-medium">
-              Brotli (origin responses only)
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <Ledger>
+        <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
+          <thead>
+            <tr className="bg-blitz-charcoal/5">
+              <th className="border border-blitz-charcoal/20 p-3 text-left">
+                Layer
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-left">
+                Compression
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                CDN static assets
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-red-600 font-medium">
+                Disabled
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                NestJS API server
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-red-600 font-medium">
+                No middleware
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Remix SSR apps
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-red-600 font-medium">
+                No middleware
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                GKE L7 load balancer
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-green-600 font-medium">
+                Brotli (origin responses only)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Ledger>
 
       <p>
         The good news: the GKE L7 external load balancer was already
@@ -211,8 +233,8 @@ const CuttingLoadTimesAtLorikeetPage = () => {
         instant: remove the attribute and re-apply.
       </p>
 
-      <div className="bg-blitz-accent/5 border-l-4 border-blitz-accent p-6 my-8">
-        <p className="text-sm">
+      <Note>
+        <p>
           To be clear: the fix itself took five minutes. The value was in the
           audit that found it. GCP Cloud CDN doesn't compress by default, unlike
           Cloudflare or Vercel, and that's the kind of infrastructure default
@@ -221,7 +243,7 @@ const CuttingLoadTimesAtLorikeetPage = () => {
           gzip) only surfaced because we checked every layer before changing
           anything.
         </p>
-      </div>
+      </Note>
 
       <p>
         We also investigated adding <code>compression</code> middleware to the
@@ -244,15 +266,21 @@ const CuttingLoadTimesAtLorikeetPage = () => {
         size. The top 5 largest assets tell the story:
       </p>
 
-      <BeforeAfterBars
-        items={[
-          { label: 'components', before: 267, after: 85, reduction: 68 },
-          { label: 'customer.store', before: 198, after: 61, reduction: 69 },
-          { label: 'entry.client', before: 126, after: 40, reduction: 69 },
-          { label: 'hub', before: 44, after: 13, reduction: 71 },
-          { label: 'browser.client', before: 27, after: 9, reduction: 69 },
-        ]}
-      />
+      <Panel
+        title="The top 5 largest assets"
+        subtitle="Transfer size before and after Brotli"
+        className="hp-bars"
+      >
+        <BeforeAfterBars
+          items={[
+            { label: 'components', before: 267, after: 85, reduction: 68 },
+            { label: 'customer.store', before: 198, after: 61, reduction: 69 },
+            { label: 'entry.client', before: 126, after: 40, reduction: 69 },
+            { label: 'hub', before: 44, after: 13, reduction: 71 },
+            { label: 'browser.client', before: 27, after: 9, reduction: 69 },
+          ]}
+        />
+      </Panel>
 
       <p className="text-sm text-blitz-charcoal/70">
         Across the full set: the web app dropped{' '}
@@ -272,17 +300,14 @@ const CuttingLoadTimesAtLorikeetPage = () => {
         nothing left to take off those.
       </p>
 
-      <div className="bg-blitz-accent/5 border-l-4 border-blitz-accent p-6 my-8">
-        <p className="font-semibold text-blitz-charcoal mb-2">
-          Why This Matters Beyond Raw Transfer Size
-        </p>
-        <p className="text-sm">
+      <Note title="Why This Matters Beyond Raw Transfer Size">
+        <p>
           These are shared CDN assets that every route depends on. Smaller
           assets mean the browser downloads, parses, and executes JavaScript
           faster, leading to faster Remix hydration, earlier route loader
           execution, and quicker time-to-interactive across every page.
         </p>
-      </div>
+      </Note>
 
       <h2>2. Preparative Iframe: Warming the Cache Before Users Need It</h2>
 
@@ -338,293 +363,87 @@ const CuttingLoadTimesAtLorikeetPage = () => {
         reliable way to confirm the behavior.
       </p>
 
-      {/* Waterfall Visualization */}
-      <p className="text-xs text-blitz-charcoal/40 italic mt-6 mb-2">
-        Timings below are from initial preload testing, before tree-shaking was
-        applied. Final combined numbers appear in the Compounding Effect
-        section.
-      </p>
-      <div ref={waterfallRef} className="my-8 space-y-6">
-        {/* Without Preload */}
-        <div className="bg-blitz-charcoal/5 rounded-lg p-5">
-          <div className="flex items-baseline justify-between mb-4">
-            <p className="text-sm font-semibold text-blitz-primary">
-              Without Preload
-            </p>
-            <p className="text-sm font-mono text-blitz-charcoal/60">
-              <CountUp value={1242} suffix="ms to ready" />
-            </p>
-          </div>
-          <div className="space-y-2">
-            <div className="flex items-center gap-3 text-xs">
-              <span className="w-20 text-right text-blitz-charcoal/60 shrink-0">
-                /widget
-              </span>
-              <div className="flex-1 h-6 relative">
-                <m.div
-                  className="absolute inset-y-0 origin-left bg-blue-500 rounded flex items-center justify-center overflow-hidden text-white font-mono"
-                  style={{ left: '0%', width: '27.8%' }}
-                  initial={{ transform: 'scaleX(0)' }}
-                  animate={{
-                    transform: waterfallIn ? 'scaleX(1)' : 'scaleX(0)',
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: [0.22, 1, 0.36, 1],
-                    delay: 0.05,
-                  }}
-                >
-                  362ms
-                </m.div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 text-xs">
-              <span className="w-20 text-right text-blitz-charcoal/60 shrink-0">
-                /tickets
-              </span>
-              <div className="flex-1 h-6 relative">
-                <m.div
-                  className="absolute inset-y-0 origin-left bg-blue-400 rounded flex items-center justify-center overflow-hidden text-white font-mono"
-                  style={{ left: '27.8%', width: '20.8%' }}
-                  initial={{ transform: 'scaleX(0)' }}
-                  animate={{
-                    transform: waterfallIn ? 'scaleX(1)' : 'scaleX(0)',
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: [0.22, 1, 0.36, 1],
-                    delay: 0.15,
-                  }}
-                >
-                  270ms
-                </m.div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 text-xs">
-              <span className="w-20 text-right text-blitz-charcoal/60 shrink-0">
-                13 assets
-              </span>
-              <div className="flex-1 h-6 relative">
-                <m.div
-                  className="absolute inset-y-0 origin-left bg-amber-500 rounded flex items-center justify-center overflow-hidden text-white font-mono"
-                  style={{ left: '27.8%', width: '67.7%' }}
-                  initial={{ transform: 'scaleX(0)' }}
-                  animate={{
-                    transform: waterfallIn ? 'scaleX(1)' : 'scaleX(0)',
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: [0.22, 1, 0.36, 1],
-                    delay: 0.25,
-                  }}
-                >
-                  ~880ms
-                </m.div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* With Preload */}
-        <div className="bg-blitz-charcoal/5 rounded-lg p-5">
-          <div className="flex items-baseline justify-between mb-4">
-            <p className="text-sm font-semibold text-blitz-primary">
-              With Preload
-            </p>
-            <p className="text-sm font-mono text-green-600">
-              <CountUp value={769} suffix="ms to ready (38% faster)" />
-            </p>
-          </div>
-          <div className="space-y-2">
-            <div className="flex items-center gap-3 text-xs">
-              <span className="w-20 text-right text-blitz-charcoal/60 shrink-0">
-                /widget
-              </span>
-              <div className="flex-1 h-6 relative">
-                <m.div
-                  className="absolute inset-y-0 origin-left bg-blue-500 rounded flex items-center justify-center overflow-hidden text-white font-mono"
-                  style={{ left: '0%', width: '25.2%' }}
-                  initial={{ transform: 'scaleX(0)' }}
-                  animate={{
-                    transform: waterfallIn ? 'scaleX(1)' : 'scaleX(0)',
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: [0.22, 1, 0.36, 1],
-                    delay: 0.05,
-                  }}
-                >
-                  328ms
-                </m.div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 text-xs">
-              <span className="w-20 text-right text-blitz-charcoal/60 shrink-0">
-                /tickets
-              </span>
-              <div className="flex-1 h-6 relative">
-                <m.div
-                  className="absolute inset-y-0 origin-left bg-blue-400 rounded flex items-center justify-center overflow-hidden text-white font-mono"
-                  style={{ left: '25.2%', width: '22.8%' }}
-                  initial={{ transform: 'scaleX(0)' }}
-                  animate={{
-                    transform: waterfallIn ? 'scaleX(1)' : 'scaleX(0)',
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: [0.22, 1, 0.36, 1],
-                    delay: 0.15,
-                  }}
-                >
-                  296ms
-                </m.div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 text-xs">
-              <span className="w-20 text-right text-blitz-charcoal/60 shrink-0">
-                11 assets
-              </span>
-              <div className="flex-1 h-6 relative">
-                <m.div
-                  className="absolute inset-y-0 origin-left rounded bg-green-500"
-                  style={{
-                    left: '25.2%',
-                    width: '1.5%',
-                    minWidth: '6px',
-                  }}
-                  initial={{ transform: 'scaleX(0)' }}
-                  animate={{
-                    transform: waterfallIn ? 'scaleX(1)' : 'scaleX(0)',
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: [0.22, 1, 0.36, 1],
-                    delay: 0.25,
-                  }}
-                />
-                <span
-                  className="absolute top-1/2 -translate-y-1/2 text-green-700 font-mono font-medium whitespace-nowrap text-xs"
-                  style={{ left: '28%' }}
-                >
-                  0ms (cached)
-                </span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 text-xs">
-              <span className="w-20 text-right text-blitz-charcoal/60 shrink-0">
-                2 assets
-              </span>
-              <div className="flex-1 h-6 relative">
-                <m.div
-                  className="absolute inset-y-0 origin-left rounded bg-amber-500"
-                  style={{ left: '25.2%', width: '7.3%' }}
-                  initial={{ transform: 'scaleX(0)' }}
-                  animate={{
-                    transform: waterfallIn ? 'scaleX(1)' : 'scaleX(0)',
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: [0.22, 1, 0.36, 1],
-                    delay: 0.35,
-                  }}
-                />
-                <span
-                  className="absolute top-1/2 -translate-y-1/2 text-blitz-charcoal/60 font-mono whitespace-nowrap text-xs"
-                  style={{ left: '34%' }}
-                >
-                  ~95ms
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Legend */}
-        <div className="flex items-center justify-between">
-          <div className="flex flex-wrap gap-4 text-xs text-blitz-charcoal/60">
-            <span className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded bg-blue-500 inline-block" />{' '}
-              Navigation
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded bg-amber-500 inline-block" />{' '}
-              Network
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded bg-green-500 inline-block" />{' '}
-              Cache hit
-            </span>
-          </div>
-          <span className="text-xs text-blitz-charcoal/40 font-mono">
-            Scale: 0–1,300ms
-          </span>
-        </div>
-      </div>
+      <Waterfall
+        title="Opening the widget"
+        subtitle="Two HAR captures on one clock"
+        runs={PRELOAD_RUNS}
+        scale={1300}
+        slow={2.4}
+        unit="ms"
+        legend={[
+          { kind: 'nav', label: 'Navigation' },
+          { kind: 'network', label: 'Network' },
+          { kind: 'cache', label: 'Cache hit' },
+        ]}
+        footnote="Timings are from initial preload testing, before tree-shaking was applied. Final combined numbers appear in the Compounding Effect section."
+      />
 
       <h3>Production Results</h3>
 
-      <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
-        <thead>
-          <tr className="bg-blitz-charcoal/5">
-            <th className="border border-blitz-charcoal/20 p-3 text-left">
-              Metric
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-right">
-              Without Preload
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-right">
-              With Preload
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-right">
-              Improvement
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Time to ready
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              1,242ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              769ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
-              <CountUp value={38} suffix="% faster" />
-            </td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Assets cached
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              0 / 13
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              11 / 13
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
-              <CountUp value={85} suffix="% cache hit" />
-            </td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Total asset load time
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              3,837ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              1,928ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
-              <CountUp value={50} suffix="% less" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <Ledger>
+        <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
+          <thead>
+            <tr className="bg-blitz-charcoal/5">
+              <th className="border border-blitz-charcoal/20 p-3 text-left">
+                Metric
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-right">
+                Without Preload
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-right">
+                With Preload
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-right">
+                Improvement
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Time to ready
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                1,242ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                769ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
+                <CountUp value={38} suffix="% faster" />
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Assets cached
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                0 / 13
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                11 / 13
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
+                <CountUp value={85} suffix="% cache hit" />
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Total asset load time
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                3,837ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                1,928ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
+                <CountUp value={50} suffix="% less" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Ledger>
 
       <p>
         The assets that still hit the network are hash-specific route chunks
@@ -718,82 +537,84 @@ const CuttingLoadTimesAtLorikeetPage = () => {
 
       <h3>Bundle Impact</h3>
 
-      <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
-        <thead>
-          <tr className="bg-blitz-charcoal/5">
-            <th className="border border-blitz-charcoal/20 p-3 text-left">
-              Chunk
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-right">
-              Before
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-right">
-              After
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-right">
-              Reduction
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              <code>post-message</code>
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              563 KB
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              73 KB
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
-              <CountUp value={87} suffix="%" />
-            </td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              <code>hub</code>
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              305 KB
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              167 KB
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
-              <CountUp value={45} suffix="%" />
-            </td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              <code>react</code>
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              (scattered)
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              144 KB
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right font-medium">
-              (consolidated)
-            </td>
-          </tr>
-          <tr className="bg-blitz-charcoal/5 font-semibold">
-            <td className="border border-blitz-charcoal/20 p-3">
-              Server bundle
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              2,807 KB
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              2,013 KB
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right text-green-600">
-              <CountUp value={28} suffix="%" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <Ledger>
+        <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
+          <thead>
+            <tr className="bg-blitz-charcoal/5">
+              <th className="border border-blitz-charcoal/20 p-3 text-left">
+                Chunk
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-right">
+                Before
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-right">
+                After
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-right">
+                Reduction
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                <code>post-message</code>
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                563 KB
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                73 KB
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
+                <CountUp value={87} suffix="%" />
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                <code>hub</code>
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                305 KB
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                167 KB
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
+                <CountUp value={45} suffix="%" />
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                <code>react</code>
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                (scattered)
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                144 KB
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right font-medium">
+                (consolidated)
+              </td>
+            </tr>
+            <tr className="bg-blitz-charcoal/5 font-semibold">
+              <td className="border border-blitz-charcoal/20 p-3">
+                Server bundle
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                2,807 KB
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                2,013 KB
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right text-green-600">
+                <CountUp value={28} suffix="%" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Ledger>
 
       <p>
         The <code>post-message</code> chunk saw the most dramatic reduction:
@@ -842,68 +663,70 @@ const CuttingLoadTimesAtLorikeetPage = () => {
         and without the preparative iframe:
       </p>
 
-      <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
-        <thead>
-          <tr className="bg-blitz-charcoal/5">
-            <th className="border border-blitz-charcoal/20 p-3 text-left">
-              Metric
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-right">
-              Original (no optimizations)
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-right">
-              Final (all three)
-            </th>
-            <th className="border border-blitz-charcoal/20 p-3 text-right">
-              Improvement
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Time to ready (with preload)
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              769ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              681ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
-              <CountUp value={11} suffix="% faster" />
-            </td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Time to ready (without preload)
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              1,242ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              956ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
-              <CountUp value={23} suffix="% faster" />
-            </td>
-          </tr>
-          <tr>
-            <td className="border border-blitz-charcoal/20 p-3">
-              Preload duration
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              442ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right">
-              52ms
-            </td>
-            <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
-              <CountUp value={88} suffix="% faster" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <Ledger>
+        <table className="w-full border-collapse border border-blitz-charcoal/20 my-6">
+          <thead>
+            <tr className="bg-blitz-charcoal/5">
+              <th className="border border-blitz-charcoal/20 p-3 text-left">
+                Metric
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-right">
+                Original (no optimizations)
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-right">
+                Final (all three)
+              </th>
+              <th className="border border-blitz-charcoal/20 p-3 text-right">
+                Improvement
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Time to ready (with preload)
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                769ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                681ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
+                <CountUp value={11} suffix="% faster" />
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Time to ready (without preload)
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                1,242ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                956ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
+                <CountUp value={23} suffix="% faster" />
+              </td>
+            </tr>
+            <tr>
+              <td className="border border-blitz-charcoal/20 p-3">
+                Preload duration
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                442ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right">
+                52ms
+              </td>
+              <td className="border border-blitz-charcoal/20 p-3 text-right font-medium text-green-600">
+                <CountUp value={88} suffix="% faster" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Ledger>
 
       <p>
         The preload duration dropping from 442ms to 52ms is particularly
@@ -914,11 +737,8 @@ const CuttingLoadTimesAtLorikeetPage = () => {
         caching to help when assets are already small and compressed.
       </p>
 
-      <div className="bg-blitz-accent/5 border-l-4 border-blitz-accent p-6 my-8">
-        <p className="font-semibold text-blitz-charcoal mb-2">
-          Where These Gains Matter Most
-        </p>
-        <ul className="space-y-2 text-sm">
+      <Note title="Where These Gains Matter Most">
+        <ul>
           <li>
             <strong>Chat widget cold loads:</strong> End-customers loading the
             widget for the first time on a ticket page. CDN transfer dropped
@@ -939,7 +759,7 @@ const CuttingLoadTimesAtLorikeetPage = () => {
             resources to the browser faster.
           </li>
         </ul>
-      </div>
+      </Note>
 
       <h2>Methodology: Measure, Change, Verify</h2>
 

@@ -1,5 +1,8 @@
 import React from 'react'
 import ArticleLayout from '../../components/ArticleLayout'
+import Note from '../../components/ink/Note'
+import Versus from '../../components/ink/Versus'
+import TaskSpectrum from '../../components/posts/TaskSpectrum'
 
 const AICodingWorkflowsPage = () => {
   return (
@@ -52,45 +55,7 @@ const AICodingWorkflowsPage = () => {
         with AI.
       </p>
 
-      <div className="my-8">
-        <div className="bg-gradient-to-r from-blitz-accent/10 to-blitz-soft/10 border border-blitz-accent/20 p-8 rounded-lg">
-          <p className="text-center text-xl mb-6 font-semibold text-blitz-primary">
-            Task Knowledge Spectrum
-          </p>
-          <div className="relative h-16 bg-gradient-to-r from-blitz-soft/60 via-blitz-accent/40 to-blitz-accent/60 rounded-lg mb-4">
-            <div className="absolute left-0 top-0 h-full flex items-center pl-4 text-sm font-semibold text-blitz-charcoal">
-              Known Tasks
-            </div>
-            <div className="absolute right-0 top-0 h-full flex items-center pr-4 text-sm font-semibold text-blitz-charcoal">
-              Unknown Tasks
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-4 mt-6 text-sm">
-            <div className="bg-blitz-soft/10 border border-blitz-soft/30 p-4 rounded">
-              <p className="font-semibold mb-2 text-blitz-primary">
-                Known Tasks (Delegate)
-              </p>
-              <ul className="space-y-1 text-blitz-charcoal/80">
-                <li>• Removing feature flags</li>
-                <li>• Adding unit tests</li>
-                <li>• Fixing diagnosed bugs</li>
-                <li>• Implementing specs</li>
-              </ul>
-            </div>
-            <div className="bg-blitz-accent/10 border border-blitz-accent/30 p-4 rounded">
-              <p className="font-semibold mb-2 text-blitz-primary">
-                Unknown Tasks (Leverage)
-              </p>
-              <ul className="space-y-1 text-blitz-charcoal/80">
-                <li>• Diagnosing race conditions</li>
-                <li>• Architectural design</li>
-                <li>• New feature discovery</li>
-                <li>• Performance optimization</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+      <TaskSpectrum />
 
       <p>
         A quick test: delegate only when you know exactly what needs to be done,
@@ -147,25 +112,23 @@ const AICodingWorkflowsPage = () => {
         versions of the same task:
       </p>
 
-      <div className="grid md:grid-cols-2 gap-6 my-8">
-        <div className="border border-red-300 bg-red-50 p-6 rounded-lg">
-          <h4 className="text-lg font-semibold text-red-700 mb-3">Poor Spec</h4>
-          <pre className="text-sm text-red-900 whitespace-pre-wrap bg-red-100 p-4 rounded">
-            {`Task: Add dark mode support
+      <Versus
+        bad={{
+          title: 'Poor Spec',
+          body: (
+            <pre>
+              {`Task: Add dark mode support
 
 Please add dark mode to the app.`}
-          </pre>
-          <p className="text-sm text-red-700 mt-3">
-            Too vague: no context, no examples, no constraints.
-          </p>
-        </div>
-
-        <div className="border border-green-300 bg-green-50 p-6 rounded-lg">
-          <h4 className="text-lg font-semibold text-green-700 mb-3">
-            Good Spec
-          </h4>
-          <pre className="text-sm text-green-900 whitespace-pre-wrap bg-green-100 p-4 rounded">
-            {`Task: Add dark mode toggle to Settings page
+            </pre>
+          ),
+          note: 'Too vague: no context, no examples, no constraints.',
+        }}
+        good={{
+          title: 'Good Spec',
+          body: (
+            <pre>
+              {`Task: Add dark mode toggle to Settings page
 
 Reference: See ThemeContext.tsx for theme state
 Location: Add toggle to SettingsPage.tsx:67
@@ -175,12 +138,11 @@ Behavior:
 - Persist preference to localStorage
 - Apply theme immediately on change
 Tests: Add test verifying localStorage update`}
-          </pre>
-          <p className="text-sm text-green-700 mt-3">
-            Specific and actionable, with clear constraints and examples.
-          </p>
-        </div>
-      </div>
+            </pre>
+          ),
+          note: 'Specific and actionable, with clear constraints and examples.',
+        }}
+      />
 
       <h3>The One-to-Two Review Loop Rule</h3>
 
@@ -239,9 +201,8 @@ Tests: Add test verifying localStorage update`}
         minutes.
       </p>
 
-      <div className="bg-blitz-accent/5 border-l-4 border-blitz-accent p-6 my-8">
-        <p className="font-semibold text-blitz-charcoal mb-3">The Takeaway:</p>
-        <p className="text-blitz-charcoal/80">
+      <Note title="The Takeaway:">
+        <p>
           The syntax migration was a perfect delegation task. But the config and
           CI integration? That was a leveraging task hiding inside a delegation
           task. The 1-2 loop rule caught it early. Without it, I would've spent
@@ -249,7 +210,7 @@ Tests: Add test verifying localStorage update`}
           couldn't see the full picture. Instead, I switched workflows and
           shipped it.
         </p>
-      </div>
+      </Note>
 
       <h2>Workflow #2: Leveraging (Active Collaboration)</h2>
 
@@ -283,30 +244,23 @@ Tests: Add test verifying localStorage update`}
         numbers, function names.
       </p>
 
-      <div className="grid md:grid-cols-2 gap-6 my-8">
-        <div className="bg-red-50 border border-red-300 p-6 rounded-lg">
-          <h4 className="font-semibold text-red-700 mb-3">Vague Context ❌</h4>
-          <p className="text-sm text-red-900 italic">
-            "Update the API call service to handle retries better."
-          </p>
-          <p className="text-sm text-red-700 mt-3">
-            Agent searches entire codebase, possibly finds wrong service.
-          </p>
-        </div>
-
-        <div className="bg-green-50 border border-green-300 p-6 rounded-lg">
-          <h4 className="font-semibold text-green-700 mb-3">
-            Precise Context ✓
-          </h4>
-          <p className="text-sm text-green-900 italic">
-            "In src/services/api/subscriber.service.ts:87-120, add exponential
-            backoff to the fetchSubscriberData method."
-          </p>
-          <p className="text-sm text-green-700 mt-3">
-            Agent knows exactly where to look and what to modify.
-          </p>
-        </div>
-      </div>
+      <Versus
+        bad={{
+          title: 'Vague Context',
+          body: <p>"Update the API call service to handle retries better."</p>,
+          note: 'Agent searches entire codebase, possibly finds wrong service.',
+        }}
+        good={{
+          title: 'Precise Context',
+          body: (
+            <p>
+              "In src/services/api/subscriber.service.ts:87-120, add exponential
+              backoff to the fetchSubscriberData method."
+            </p>
+          ),
+          note: 'Agent knows exactly where to look and what to modify.',
+        }}
+      />
 
       <h2>Common Leveraging Patterns</h2>
 
@@ -360,11 +314,11 @@ You: "Let's go with option 3. Start with the TokenManager interface."`}
      We'll fix these notes after."`}
       </pre>
 
-      <div className="bg-red-50 border-l-4 border-red-500 p-6 my-8">
-        <p className="font-semibold text-red-700 mb-3">
-          Watch out: Don't try to juggle multiple leveraging sessions.
-        </p>
-        <p className="text-red-900 text-sm">
+      <Note
+        tone="warn"
+        title="Watch out: Don't try to juggle multiple leveraging sessions."
+      >
+        <p>
           I've tried running two active AI collaboration sessions side-by-side.
           It doesn't work. You lose the mental model of each task, mistakes
           compound because you're not catching them early, and the output
@@ -372,7 +326,7 @@ You: "Let's go with option 3. Start with the TokenManager interface."`}
           a task needs your full attention, give it your full attention. If it
           doesn't, it's a delegation task, not a leveraging task.
         </p>
-      </div>
+      </Note>
 
       <h2>You Own the Output, Always</h2>
 

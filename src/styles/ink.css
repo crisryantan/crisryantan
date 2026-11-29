@@ -50,6 +50,11 @@
   margin: 0;
 }
 
+/* The closing card of an article keeps its distance from the links above. */
+.fm.hp-sheet.mt-16 {
+  margin-top: 4rem;
+}
+
 .hp-sheet > :not(.fm-glow) {
   position: relative;
   z-index: 1;
@@ -198,6 +203,22 @@
 
 .fm.hp-bars .text-green-600 {
   color: rgb(var(--hp-good));
+}
+
+/* The before and after bars grow from the left as their panel inks in. */
+.fm[data-state='armed'] .hp-pair-before,
+.fm[data-state='armed'] .hp-pair-after {
+  clip-path: inset(0 100% 0 0);
+}
+
+.fm[data-state='shown'] .hp-pair-before {
+  animation: hp-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i) * 80ms + 150ms);
+}
+
+.fm[data-state='shown'] .hp-pair-after {
+  animation: hp-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i) * 80ms + 450ms);
 }
 
 /* Note: a callout pinned in the margin. */
@@ -1194,6 +1215,8 @@
 /* Less motion: nothing races, flows, flickers or flies. */
 @media (prefers-reduced-motion: reduce) {
   .fm .hp-row-bar,
+  .fm .hp-pair-before,
+  .fm .hp-pair-after,
   .fm .hp-timed,
   .fm .hp-window-wait,
   .fm .hp-skeleton,

@@ -50,7 +50,7 @@ const ThemeToggle = ({ className = '' }) => {
       type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-      className={`relative flex h-9 w-9 items-center justify-center rounded-lg text-blitz-charcoal transition-colors duration-200 hover:bg-blitz-sand/50 hover:text-blitz-primary ${className}`}
+      className={`hp-live-only relative flex h-9 w-9 items-center justify-center rounded-lg text-blitz-charcoal transition-colors duration-200 hover:bg-blitz-sand/50 hover:text-blitz-primary ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         {mounted && (

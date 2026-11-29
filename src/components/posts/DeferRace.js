@@ -2,8 +2,9 @@ import React, { useRef, useState } from 'react'
 import { useInkReveal, wandLight } from '../ink/hooks'
 import { Replay } from '../ink/Waterfall'
 
-// The post's own numbers: the page took about 2.2s, and with the slow query
-// deferred behind a skeleton, readers saw the page at about 700ms.
+// An illustration, not a measurement: the times below only set the pace of the
+// drawing. The page shell appears a third of the way through, and the slow
+// query returns at the end, in both copies.
 const SHELL_MS = 700
 const QUERY_MS = 2200
 const SLOW = 1.6
@@ -51,7 +52,9 @@ const Page = ({ name, caption, shellAt, sees }) => (
 /**
  * Two copies of the same slow page, racing: one awaits everything, the other
  * defers its slow query behind a skeleton. The query takes just as long in
- * both. What changes is when the reader first sees a page.
+ * both. What changes is when the reader first sees a page. It is a drawing of
+ * the idea: it carries no timings, and the post's measured result stays in the
+ * post's own words.
  */
 const DeferRace = () => {
   const ref = useRef(null)
@@ -70,7 +73,7 @@ const DeferRace = () => {
         <span className="fm-title">
           <span>
             <strong>The same slow query, twice</strong>
-            <em>What the reader sees while it runs</em>
+            <em>An illustration of what the reader sees while it runs</em>
           </span>
         </span>
         <span className="fm-controls hp-live-only">
@@ -84,13 +87,13 @@ const DeferRace = () => {
             name="Await"
             caption="Everything awaited"
             shellAt={QUERY_MS}
-            sees="Nothing until the slow query returns, at about 2.2s."
+            sees="Nothing appears until the slow query returns."
           />
           <Page
             name="Defer"
             caption="Slow query deferred"
             shellAt={SHELL_MS}
-            sees="The page and a skeleton at about 700ms. The rows arrive at the same 2.2s."
+            sees="The page and a skeleton appear first. The rows arrive when the same query returns."
           />
         </div>
         <div className="hp-clock" aria-hidden="true">
@@ -102,10 +105,10 @@ const DeferRace = () => {
             className="hp-clock-mark"
             style={{ left: `${(SHELL_MS / QUERY_MS) * 100}%` }}
           >
-            ~700ms
+            page shell
           </span>
           <span className="hp-clock-mark" style={{ left: '100%' }}>
-            2.2s
+            query returns
           </span>
         </div>
       </div>

@@ -97,8 +97,18 @@ const ArticleLayout = ({
     // Progressive prose reveal — hide + animate only below-fold children, and only
     // when motion is allowed. Above-fold and no-JS content is never hidden.
     let revealIO
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!reduce) {
+    const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    // Asked for less motion after the page loaded: show whatever is still
+    // waiting to be revealed, and stop revealing.
+    const calm = () => {
+      if (!lessMotion.matches) return
+      revealIO?.disconnect()
+      Array.from(el.children).forEach((child) =>
+        child.classList.remove('prose-hidden', 'rows-hidden')
+      )
+    }
+    lessMotion.addEventListener('change', calm)
+    if (!lessMotion.matches) {
       revealIO = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
@@ -127,6 +137,7 @@ const ArticleLayout = ({
     return () => {
       spy.disconnect()
       revealIO?.disconnect()
+      lessMotion.removeEventListener('change', calm)
     }
   }, [])
 

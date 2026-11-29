@@ -102,10 +102,12 @@ const mobileItemVariants = {
   open: { opacity: 1, x: 0 },
 }
 
-// With no JavaScript, the pieces that need it step aside, and everything a
-// control would have switched between is shown at once.
+// With no JavaScript, the pieces that need it step aside, everything a control
+// would have switched between is shown at once, and whatever the motion library
+// rendered hidden, waiting to be revealed, is simply shown.
 const withoutScript =
   '.hp-live-only{display:none!important}' +
+  '[style*="opacity:0"]{opacity:1!important;transform:none!important}' +
   '.hp-roster .hp-desk,.hp-tab{display:grid!important}' +
   '.hp-roster .hp-desk~.hp-desk,.hp-tab~.hp-tab{margin-top:1.1rem;' +
   'padding-top:1.1rem;border-top:1px dashed rgb(var(--blitz-primary)/.35)}' +
@@ -207,7 +209,7 @@ const Layout = ({ children }) => {
               <ThemeToggle />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="rounded-lg p-2 text-blitz-charcoal transition-colors duration-200 hover:bg-blitz-sand/50"
+                className="hp-live-only rounded-lg p-2 text-blitz-charcoal transition-colors duration-200 hover:bg-blitz-sand/50"
                 aria-label="Toggle menu"
                 aria-expanded={isMenuOpen}
               >
@@ -232,6 +234,18 @@ const Layout = ({ children }) => {
             </div>
           </div>
         </div>
+
+        {/* With no JavaScript the menu cannot open, so the links are laid out. */}
+        <noscript>
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1 border-t border-blitz-lavender/20 bg-blitz-white/95 px-4 py-2 text-sm font-medium md:hidden">
+            {navLinks.map((link) => (
+              <a key={link.name} href={link.href}>
+                {link.name}
+              </a>
+            ))}
+            <a href="/resume.pdf">Resume</a>
+          </div>
+        </noscript>
 
         {/* Mobile Navigation */}
         <AnimatePresence>

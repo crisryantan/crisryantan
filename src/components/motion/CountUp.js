@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { animate, useInView, useReducedMotion } from 'motion/react'
+import { animate, useInView } from 'motion/react'
+import { usePrefersReducedMotion } from '../ink/hooks'
 
 // useLayoutEffect on the client, useEffect on the server (avoids the SSR warning).
 const useIsoLayoutEffect =
@@ -22,7 +23,8 @@ const format = (n, decimals) => {
  * SSR / no-JS / reduced-motion safe: the server renders the FINAL value (correct
  * for crawlers and users without JS). Only on the client, with motion enabled, do
  * we drop to 0 before first paint (isomorphic layout effect → no flash) and then
- * animate up once the element is in view.
+ * animate up once the element is in view. The "reduce motion" setting is followed
+ * live: switched on mid-count, the count stops and the final value is shown.
  */
 const CountUp = ({
   value,
@@ -35,15 +37,17 @@ const CountUp = ({
   const ref = useRef(null)
   const numRef = useRef(null)
   const inView = useInView(ref, { once: true, amount: 0.6 })
-  const reduce = useReducedMotion()
+  const reduce = usePrefersReducedMotion()
+  const done = useRef(false)
   const [display, setDisplay] = useState(value)
 
+  // The final value under reduced motion or once counted; otherwise start at 0.
   useIsoLayoutEffect(() => {
-    if (!reduce) setDisplay(0)
-  }, [reduce])
+    setDisplay(reduce || done.current ? value : 0)
+  }, [reduce, value])
 
   useEffect(() => {
-    if (!inView || reduce) return
+    if (!inView || reduce || done.current) return undefined
     let shown = ''
     const controls = animate(0, value, {
       duration,
@@ -57,7 +61,10 @@ const CountUp = ({
         numRef.current.textContent = next
         shown = next
       },
-      onComplete: () => setDisplay(value),
+      onComplete: () => {
+        done.current = true
+        setDisplay(value)
+      },
     })
     return () => controls.stop()
   }, [inView, value, reduce, duration, decimals])

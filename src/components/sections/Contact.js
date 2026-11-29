@@ -19,7 +19,7 @@ const Contact = () => {
       <span className="hp-owl" aria-hidden="true">
         <img src={owl} alt="" width="60" height="60" loading="lazy" />
       </span>
-      <div className="max-width-container section-padding">
+      <div className="hp-above max-width-container section-padding">
         <Reveal
           as="h2"
           className="mb-16 text-center text-3xl font-bold text-blitz-primary md:text-4xl"
@@ -99,7 +99,7 @@ const Contact = () => {
           </Reveal>
 
           <Stagger
-            className="mx-auto mt-12 grid max-w-md gap-6 sm:grid-cols-2"
+            className="mx-auto mt-12 grid max-w-lg gap-6 sm:grid-cols-2"
             stagger={0.12}
           >
             <StaggerItem className="card-minimal p-6">

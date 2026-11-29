@@ -24,7 +24,7 @@ const BlogPreview = () => (
         {blogPosts.map((post) => (
           <StaggerItem key={post.id} className="h-full">
             <m.article
-              className="fm hp-card group flex h-full flex-col p-6"
+              className="fm hp-sheet group flex h-full flex-col p-6"
               onPointerMove={wandLight}
               whileHover={{ y: -6 }}
               transition={{ type: 'spring', stiffness: 300, damping: 24 }}

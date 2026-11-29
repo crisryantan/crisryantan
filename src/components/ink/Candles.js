@@ -8,8 +8,8 @@ const CANDLES = [
   { left: '71%', top: '10%', size: 0.9, delay: '-4.4s' },
   { left: '83%', top: '38%', size: 0.75, delay: '-0.6s' },
   { left: '93%', top: '18%', size: 1, delay: '-2.8s' },
-  { left: '62%', top: '58%', size: 0.65, delay: '-5s' },
-  { left: '38%', top: '64%', size: 0.65, delay: '-3.7s' },
+  { left: '95%', top: '62%', size: 0.65, delay: '-5s' },
+  { left: '4%', top: '66%', size: 0.65, delay: '-3.7s' },
 ]
 
 /**

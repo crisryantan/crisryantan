@@ -146,7 +146,7 @@ const ArticleLayout = ({
           onPointerMove={wandLight}
         >
           <span className="fm-glow" aria-hidden="true" />
-          <div className="max-width-container section-padding">
+          <div className="hp-above max-width-container section-padding">
             {/* Match the prose column width/edge: 6xl rail minus the 15rem TOC + 3rem gap */}
             <div className="mx-auto max-w-6xl lg:pr-[18rem]">
               <Link
@@ -361,7 +361,7 @@ const ArticleLayout = ({
 
               {/* CTA */}
               <Reveal
-                className="fm hp-card mt-16 p-8 text-center md:p-12"
+                className="fm hp-sheet mt-16 p-8 text-center md:p-12"
                 onPointerMove={wandLight}
               >
                 <span className="fm-glow" aria-hidden="true" />

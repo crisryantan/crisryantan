@@ -16,11 +16,11 @@ const HomePage = () => (
     <Hero />
     <StatsStrip />
     <About />
-    <Footsteps className="hp-steps-page" />
+    <Footsteps className="hp-steps-page bg-gradient-subtle" />
     <Experience />
-    <Footsteps className="hp-steps-page" />
+    <Footsteps className="hp-steps-page bg-gradient-subtle" />
     <BlogPreview />
-    <Footsteps className="hp-steps-page" />
+    <Footsteps className="hp-steps-page bg-gradient-subtle" />
     <Contact />
   </Layout>
 )

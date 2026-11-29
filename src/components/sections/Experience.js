@@ -24,7 +24,7 @@ const Experience = () => (
         {experience.map((job) => (
           <StaggerItem key={`${job.company}-${job.period}`}>
             <m.div
-              className="fm hp-card p-8"
+              className="fm hp-sheet p-8"
               onPointerMove={wandLight}
               whileHover={{ y: -6 }}
               transition={{ type: 'spring', stiffness: 300, damping: 24 }}

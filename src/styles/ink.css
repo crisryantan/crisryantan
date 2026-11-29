@@ -35,7 +35,8 @@
 .castle .btn-secondary {
   border-width: 1.5px;
   border-radius: 10px 4px 9px 5px / 5px 9px 4px 10px;
-  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-family:
+    'Fell Figures', 'IM Fell English', Georgia, 'Times New Roman', serif;
   font-size: 1.08rem;
   font-weight: 400;
 }
@@ -44,12 +45,12 @@
   border: 1px solid rgb(var(--blitz-primary) / 0.3);
 }
 
-/* A card that is also a parchment panel (grain, frame and wand light). */
-.fm.hp-card {
+/* A sheet: a card that is also a parchment panel (grain, frame, wand light). */
+.fm.hp-sheet {
   margin: 0;
 }
 
-.hp-card > :not(.fm-glow) {
+.hp-sheet > :not(.fm-glow) {
   position: relative;
   z-index: 1;
 }
@@ -64,7 +65,8 @@
   opacity: 1;
 }
 
-.hp-lit > :not(.fm-glow, .hp-candles, .hp-owl) {
+/* What sits above the light, the candles and the owl. */
+.hp-above {
   position: relative;
   z-index: 1;
 }
@@ -119,7 +121,8 @@
   background: none;
   padding: 0.5rem 1rem 0.5rem 3.2rem;
   color: rgb(var(--blitz-primary));
-  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-family:
+    'Fell Figures', 'IM Fell English', Georgia, 'Times New Roman', serif;
   font-size: 1.45rem;
   line-height: 1.4;
 }
@@ -157,7 +160,8 @@
 .hp-stat-value {
   margin: 0;
   color: rgb(var(--blitz-accent));
-  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-family:
+    'Fell Figures', 'IM Fell English', Georgia, 'Times New Roman', serif;
   font-size: 2.2rem;
   line-height: 1.05;
 }
@@ -190,6 +194,10 @@
   z-index: 1;
   margin: 0;
   padding: 1.2rem 1.35rem 1.1rem;
+}
+
+.fm.hp-bars .text-green-600 {
+  color: rgb(var(--hp-good));
 }
 
 /* Note: a callout pinned in the margin. */
@@ -226,7 +234,8 @@
 .fm .hp-note-title {
   margin: 0 0 0.4rem;
   color: rgb(var(--blitz-primary));
-  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-family:
+    'Fell Figures', 'IM Fell English', Georgia, 'Times New Roman', serif;
   font-size: 1.2rem;
   line-height: 1.25;
 }
@@ -270,6 +279,11 @@
   font-size: 0.92rem;
 }
 
+/* Four columns or more keep their width and scroll inside the panel on a phone. */
+.fm.hp-ledger table:has(th:nth-child(4)) {
+  min-width: 31rem;
+}
+
 .fm.hp-ledger tr {
   background: transparent;
 }
@@ -286,7 +300,8 @@
 .fm.hp-ledger th {
   border-bottom: 1.5px solid rgb(var(--blitz-primary) / 0.6);
   color: rgb(var(--blitz-primary));
-  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-family:
+    'Fell Figures', 'IM Fell English', Georgia, 'Times New Roman', serif;
   font-size: 1.04rem;
   font-weight: 400;
 }
@@ -353,7 +368,8 @@
   gap: 0.55rem;
   margin: 0 0 0.65rem;
   color: inherit;
-  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-family:
+    'Fell Figures', 'IM Fell English', Georgia, 'Times New Roman', serif;
   font-size: 1.2rem;
   line-height: 1.2;
 }
@@ -579,7 +595,7 @@
   color: rgb(var(--blitz-charcoal));
   font-family: 'Fira Code', Consolas, monospace;
   font-size: 0.7rem;
-  transform: translate(0.45rem, -50%);
+  transform: translate(0.7rem, -50%);
   white-space: nowrap;
 }
 
@@ -829,7 +845,8 @@
 }
 
 .hp-spectrum-end {
-  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-family:
+    'Fell Figures', 'IM Fell English', Georgia, 'Times New Roman', serif;
   font-size: 1.08rem;
   pointer-events: none;
 }

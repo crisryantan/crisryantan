@@ -45,7 +45,7 @@ const Hero = () => {
       <span className="fm-glow" aria-hidden="true" />
 
       {/* Parallax-out is a scroll-driven CSS animation (global.css), not JS */}
-      <div className="hero-parallax max-width-container section-padding">
+      <div className="hero-parallax hp-above max-width-container section-padding">
         <m.div
           variants={container}
           initial="hidden"
@@ -105,7 +105,7 @@ const Hero = () => {
       </div>
 
       {/* Scroll indicator (outer handles centering, inner handles the bounce) */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+      <div className="absolute bottom-8 left-1/2 z-[1] -translate-x-1/2">
         <div className="animate-nudge" aria-hidden="true">
           <svg
             className="h-6 w-6 text-blitz-lavender"

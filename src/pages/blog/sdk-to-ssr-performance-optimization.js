@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'gatsby'
 import ArticleLayout from '../../components/ArticleLayout'
 import CountUp from '../../components/motion/CountUp'
 
@@ -438,36 +437,6 @@ const results = await Promise.all(
         limitations about when defer doesn't help, without anyone needing to
         remember the details or dig through docs.
       </p>
-
-      <div className="bg-gradient-to-r from-blitz-accent/10 to-blitz-soft/10 border-l-4 border-blitz-accent p-6 my-8 rounded-r-lg">
-        <p className="font-semibold text-blitz-charcoal mb-2">
-          Want to learn how to turn your expertise into team capability?
-        </p>
-        <p className="text-sm text-blitz-charcoal/80 mb-3">
-          I wrote a detailed guide on using Claude Skills to transform personal
-          knowledge into institutional capability that works automatically for
-          your entire team.
-        </p>
-        <Link
-          to="/blog/claude-skills-institutional-knowledge"
-          className="inline-flex items-center text-blitz-accent hover:underline font-medium"
-        >
-          Read: Claude Skills - Turning Personal Expertise into Team Superpowers
-          <svg
-            className="w-4 h-4 ml-2"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
-        </Link>
-      </div>
     </ArticleLayout>
   )
 }

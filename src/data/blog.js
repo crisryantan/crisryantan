@@ -1,6 +1,7 @@
 /**
  * Blog index. Single source of truth for the home page preview grid and the
- * ArticleLayout prev/next navigation (ordered as displayed).
+ * ArticleLayout prev/next navigation (ordered as displayed). Archived posts
+ * live in /archive/blog, outside src/pages, so they are not built or linked.
  */
 const blogPosts = [
   {
@@ -36,26 +37,6 @@ const blogPosts = [
   },
   {
     id: 3,
-    title: 'Maximizing Productivity with AI Coding Agents',
-    excerpt:
-      'How our team wired Slack, Linear, and Cursor into a delegation pipeline, and why a single agents.md file did more for AI output quality than any tool upgrade.',
-    date: 'January 20, 2026',
-    readTime: '9 min read',
-    category: 'AI & Productivity',
-    link: '/blog/ai-agents-productivity',
-  },
-  {
-    id: 4,
-    title: 'Claude Skills: Turning Personal Expertise into Team Superpowers',
-    excerpt:
-      'We built around 60 Claude Skills at Lorikeet. Here are the ones that stuck, the structural patterns behind them, and the lessons we learned the hard way.',
-    date: 'December 30, 2025',
-    readTime: '8 min read',
-    category: 'AI & Productivity',
-    link: '/blog/claude-skills-institutional-knowledge',
-  },
-  {
-    id: 5,
     title: 'AI-Assisted Coding Workflows: Delegating vs Leveraging',
     excerpt:
       'The mental model I use for AI coding assistants: delegate well-specified tasks and walk away, or leverage AI as a pair for diagnosis and design. Plus the migration that taught me when to switch.',
@@ -65,7 +46,7 @@ const blogPosts = [
     link: '/blog/ai-coding-workflows',
   },
   {
-    id: 6,
+    id: 4,
     title:
       'From SDK to SSR: Performance Optimization Lessons Across Frameworks',
     excerpt:

@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'gatsby'
 import ArticleLayout from '../../components/ArticleLayout'
 
 const AICodingWorkflowsPage = () => {
@@ -103,14 +102,8 @@ const AICodingWorkflowsPage = () => {
       <h2>Workflow #1: Delegating (Assign and Forget)</h2>
 
       <p>
-        Delegation is simple: write up what needs to happen, hand it to an{' '}
-        <Link
-          to="/blog/ai-agents-productivity"
-          className="text-blitz-accent hover:underline"
-        >
-          AI agent
-        </Link>
-        , and go work on something else. Come back later, review, ship. The
+        Delegation is simple: write up what needs to happen, hand it to an AI
+        agent, and go work on something else. Come back later, review, ship. The
         catch is that you need to know <em>exactly</em> what you want. If your
         spec says "figure out the best way to do this," you're not delegating.
         You're hoping the AI makes good architectural decisions for you, and it

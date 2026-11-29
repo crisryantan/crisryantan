@@ -36,6 +36,31 @@
   status = 301
   force = true
 
+# Archived posts (source kept in /archive/blog) send readers to the post list.
+[[redirects]]
+  from = "/blog/ai-agents-productivity"
+  to = "/#blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ai-agents-productivity/"
+  to = "/#blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/claude-skills-institutional-knowledge"
+  to = "/#blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/claude-skills-institutional-knowledge/"
+  to = "/#blog"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

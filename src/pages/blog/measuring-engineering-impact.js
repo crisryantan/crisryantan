@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'gatsby'
 import ArticleLayout from '../../components/ArticleLayout'
 import CountUp from '../../components/motion/CountUp'
 
@@ -270,15 +269,7 @@ const MeasuringEngineeringImpactPage = () => {
       </p>
 
       <p>
-        I also turned the workflow into two Claude Skills, building on how I've
-        been{' '}
-        <Link
-          to="/blog/claude-skills-institutional-knowledge/"
-          className="text-blitz-accent hover:underline"
-        >
-          making technical workflows reusable
-        </Link>
-        .
+        I also turned the workflow into two Claude Skills.
       </p>
 
       <p>

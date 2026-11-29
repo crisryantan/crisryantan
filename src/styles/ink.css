@@ -70,7 +70,7 @@
   opacity: 1;
 }
 
-/* What sits above the light, the candles and the owl. */
+/* What sits above the light and the owl. */
 .hp-above {
   position: relative;
   z-index: 1;
@@ -1106,53 +1106,6 @@
 
 /* ---------- The home page ---------- */
 
-/* Floating candles over the hero, at night. */
-.hp-candles {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: none;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.dark .hp-candles {
-  display: block;
-}
-
-.hp-candle {
-  position: absolute;
-  width: calc(7px * var(--size));
-  height: calc(46px * var(--size));
-  border-radius: 2px 2px 3px 3px;
-  background: linear-gradient(180deg, #f6ecd2, #c9b68b);
-  box-shadow: inset -2px 0 0 rgb(0 0 0 / 0.16);
-  opacity: 0.92;
-  animation: hp-float 7s ease-in-out infinite;
-}
-
-.hp-candle i {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: calc(9px * var(--size));
-  height: calc(15px * var(--size));
-  margin-left: calc(-4.5px * var(--size));
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: radial-gradient(
-    circle at 50% 70%,
-    #fff7d6 0 22%,
-    #ffc94d 45%,
-    #ff8a2a 75%,
-    transparent 78%
-  );
-  box-shadow:
-    0 0 18px 7px rgb(255 190 90 / 0.35),
-    0 0 60px 26px rgb(255 170 70 / 0.14);
-  transform-origin: 50% 100%;
-  animation: hp-flicker 1.7s ease-in-out infinite;
-}
-
 /* The Owl Post crosses the contact section once. */
 .hp-owl {
   position: absolute;
@@ -1212,7 +1165,7 @@
   }
 }
 
-/* Less motion: nothing races, flows, flickers or flies. */
+/* Less motion: nothing races, flows or flies. */
 @media (prefers-reduced-motion: reduce) {
   .fm .hp-row-bar,
   .fm .hp-pair-before,
@@ -1228,9 +1181,7 @@
   .hp-verdict > span,
   .hp-sketch-flow,
   .hp-sketch-fill,
-  .hp-sketch-sweep,
-  .hp-candle,
-  .hp-candle i {
+  .hp-sketch-sweep {
     animation: none !important;
   }
 
@@ -1292,30 +1243,5 @@
   66%,
   100% {
     transform: scaleX(1);
-  }
-}
-
-@keyframes hp-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes hp-flicker {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(-2deg);
-  }
-  40% {
-    opacity: 0.88;
-    transform: scale(0.92, 1.06) rotate(2deg);
-  }
-  70% {
-    transform: scale(1.04, 0.96) rotate(-1deg);
   }
 }

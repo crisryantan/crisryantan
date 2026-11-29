@@ -16,7 +16,7 @@ export const profile = {
   phoneAu: '+61 433 697 883',
   phoneUs: '+1 201 978 7227',
   email: 'crisryantan@gmail.com',
-  location: 'NSW, Australia',
+  location: 'New York, USA',
   website: 'crisryantan.com',
 }
 
@@ -88,13 +88,12 @@ export const experience = [
     location: 'New York, USA',
     period: 'Feb 2026 - Present',
     bullets: [
+      'Led a checkout speed feature from design through a staged rollout to 34 partners. On the first three at full rollout, median SDK time to interactive fell 27-76% and revenue per session rose 4.0-5.7%.',
       'Cut SDK time to interactive by 11% at p50 and 12% at p95. Modelled at a 0.3-1.9% revenue lift depending on percentile.',
+      'Shipped automatic button and link click tracking in the mParticle Web SDK, switched on for 300+ partner sites with no partner code. On two partners it raised the share of early offers used from under 60% to nearly 80%, with 12% fewer calls.',
       'Moved the web SDK’s offer-selection path onto the platform’s new backend architecture, ramping partner by partner behind routing controls with parity checks and per-partner monitoring at each step, so any revenue impact stayed visible and reversible.',
       'Introduced contract testing (Pact) to de-risk that migration, growing it from a single-repo experiment into shared infrastructure across all three SDK consumers (web, iOS, Android), the transactions provider, and the server-to-server surface, so client and server drift surfaces at review time rather than after release.',
       'Modernised the web SDK’s build and CI by consolidating on Nx with affected-only scoping, sharding the PR pipeline, migrating npm to bun, and surfacing bundle size per PR. Cut PR build time by ~45% and mainline by ~33%, roughly halving what the team waits on for every change.',
-      'Rebuilt the on-call surface ahead of new engineers joining the rotation. Introduced a diagnose-alerts skill to help engineers diagnose SDK issues.',
-      'Acted as the SDK technical expert during partner onboarding, fielding integration questions and clearing blockers for partners including Cinemark, eBay, and Kroger.',
-      'Invested in team leverage: guardrails for AI-generated code and performance guidelines in AGENTS.md that keep render-latency regressions from reaching partner pages, plus reusable playbooks for pitching and code review.',
     ],
   },
   {

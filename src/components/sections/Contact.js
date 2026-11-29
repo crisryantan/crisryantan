@@ -129,7 +129,7 @@ const Contact = () => {
                 Location
               </h3>
               <p className="text-center text-blitz-charcoal/70">
-                Sydney, Australia
+                New York, USA
               </p>
             </StaggerItem>
             <StaggerItem className="card-minimal p-6">

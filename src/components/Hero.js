@@ -4,7 +4,6 @@ import { StaticImage } from 'gatsby-plugin-image'
 import { m } from 'motion/react'
 import AuroraBackground from './motion/AuroraBackground'
 import MagneticButton from './motion/MagneticButton'
-import Candles from './ink/Candles'
 import { wandLight } from './ink/hooks'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -41,7 +40,6 @@ const Hero = () => {
       onPointerMove={wandLight}
     >
       <AuroraBackground />
-      <Candles />
       <span className="fm-glow" aria-hidden="true" />
 
       {/* Parallax-out is a scroll-driven CSS animation (global.css), not JS */}

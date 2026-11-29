@@ -12,9 +12,21 @@ const experience = [
     period: 'Feb 2026 - Present',
     bullets: [
       <>
+        Led a checkout speed feature from design through a staged rollout to 34
+        partners. On the first three at full rollout,{' '}
+        <strong>median SDK time to interactive fell 27-76%</strong> and{' '}
+        <strong>revenue per session rose 4.0-5.7%</strong>.
+      </>,
+      <>
         Cut SDK{' '}
         <strong>time to interactive by 11% at p50 and 12% at p95</strong>.
         Modelled at a 0.3-1.9% revenue lift depending on percentile.
+      </>,
+      <>
+        Shipped <strong>automatic button and link click tracking</strong> in the
+        mParticle Web SDK, switched on for 300+ partner sites with no partner
+        code. On two partners it raised the share of early offers used from
+        under 60% to nearly 80%, with 12% fewer calls.
       </>,
       <>
         Moved the web SDK's offer-selection path onto the platform's{' '}
@@ -35,23 +47,6 @@ const experience = [
         and surfacing bundle size per PR.{' '}
         <strong>Cut PR build time by ~45% and mainline by ~33%</strong>, roughly
         halving what the team waits on for every change.
-      </>,
-      <>
-        Rebuilt the on-call surface ahead of new engineers joining the rotation.
-        Introduced a <strong>diagnose-alerts skill</strong> to help engineers
-        diagnose SDK issues.
-      </>,
-      <>
-        Acted as the{' '}
-        <strong>SDK technical expert during partner onboarding</strong>,
-        fielding integration questions and clearing blockers for partners
-        including <strong>Cinemark, eBay, and Kroger</strong>.
-      </>,
-      <>
-        Invested in team leverage: guardrails for AI-generated code and
-        performance guidelines in <code>AGENTS.md</code> that keep
-        render-latency regressions from reaching partner pages, plus reusable
-        playbooks for pitching and code review.
       </>,
     ],
   },

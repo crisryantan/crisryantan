@@ -1606,6 +1606,55 @@
   animation: hp-twinkle 2.8s ease-in-out infinite;
 }
 
+/* One rule's trace: three sheets with an arrow between, down on a phone. */
+.fm .hp-trace-list {
+  gap: 1.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.fm .hp-trace-step {
+  position: relative;
+}
+
+.hp-trace-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: -1.03rem;
+  left: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: -0.275rem;
+  border-right: 1.5px solid rgb(var(--blitz-accent));
+  border-bottom: 1.5px solid rgb(var(--blitz-accent));
+  rotate: 45deg;
+}
+
+.hp-trace-step .fm-name {
+  margin-top: 0.35rem;
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.hp-trace .hp-caption {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 1.25rem 1.2rem;
+}
+
+/* The exams: six sheets, the later three tilted like the first. */
+.hp-owls-list .hp-layer:nth-child(4) {
+  rotate: 0.4deg;
+}
+
+.hp-owls-list .hp-layer:nth-child(5) {
+  rotate: -0.5deg;
+}
+
+.hp-owls-list .hp-layer:nth-child(6) {
+  rotate: 0.3deg;
+}
+
 /* The staff table: a wall of portraits, and the picked desk in front of it. */
 .hp-roster .fm-toggle {
   flex-wrap: wrap;
@@ -2224,6 +2273,19 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .fm .hp-owls-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hp-trace-step:not(:last-child)::after {
+    top: 50%;
+    right: -1.03rem;
+    bottom: auto;
+    left: auto;
+    margin: -0.275rem 0 0;
+    rotate: -45deg;
+  }
+
   .hp-seal {
     position: static;
     width: 4.9rem;
@@ -2338,6 +2400,13 @@
 
   .fm .hp-pensieve-note {
     margin: 0.7rem 1.9rem 1.4rem;
+  }
+}
+
+/* Three across only once the column beside the contents list is wide enough. */
+@media (min-width: 1280px) {
+  .fm .hp-owls-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

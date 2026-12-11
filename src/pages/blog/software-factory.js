@@ -3,7 +3,9 @@ import { Link } from 'gatsby'
 import ArticleLayout from '../../components/ArticleLayout'
 import FleetMap from '../../components/FleetMap'
 import HallCompare from '../../components/factory/HallCompare'
+import Owls from '../../components/factory/Owls'
 import Pensieve from '../../components/factory/Pensieve'
+import PrioriTrace from '../../components/factory/PrioriTrace'
 import Roster from '../../components/factory/Roster'
 import ThreeLayers from '../../components/factory/ThreeLayers'
 import WeeklyJump from '../../components/factory/WeeklyJump'
@@ -114,7 +116,7 @@ const SoftwareFactoryPage = () => (
     title={title}
     description={description}
     date="October 5, 2026"
-    readTime="6 min read"
+    readTime="8 min read"
     category="AI & Productivity"
     slug="/blog/software-factory"
     tags={['AI & Productivity', 'AI Agents', 'Developer Workflow']}
@@ -162,6 +164,14 @@ const SoftwareFactoryPage = () => (
       Scripts handle messages, worktrees, checks, and watching for changes.
       Models handle the parts that need judgment. Each task starts fresh with
       only the context it needs, and no agent reviews its own work.
+    </p>
+    <p>
+      People have started calling the code around the models the harness: the
+      gates, the checks, and the room each task works in. In my factory that's
+      the castle itself. The teachers use judgment and the castle doesn't. The
+      Fat Lady wants the password however good your argument is. So a rule that
+      has to hold every time gets built into the castle as a door, and a desk's
+      instructions only carry the parts that need judgment.
     </p>
     <p>
       Work comes in through whichever door is nearest: my own words, a label on
@@ -232,12 +242,24 @@ const SoftwareFactoryPage = () => (
       check it, get the same facts for the repos the project touches. Public
       repos never get them.
     </p>
+    <h3>Priori Incantatem</h3>
     <p>
-      The Pensieve also remembers why the factory is the way it is. Every check,
+      The Pensieve also remembers why the factory is the way it is. There's a
+      spell, Priori Incantatem, that makes a wand replay the spells it has cast,
+      newest first. I can do the same with any rule in the factory. Every check,
       lesson, and line in a reviewer's brief links back to the mistake that
-      caused it. I can ask why a rule exists, whether the mistake it was meant
-      to stop ever came back, and which rules nothing has needed in months.
+      caused it, so I can follow a rule back to the mistake that put it there,
+      and follow a fix forward to see whether that mistake ever came back. It
+      also lists the rules nothing has needed in months, so I can retire them.
     </p>
+    <p>
+      The first time I ran it, 8 of the 17 rules the factory had learned from
+      repeated review findings had seen their mistake come back. The clearest
+      case was a rule that had reached the reviewers but not the place where the
+      work gets drafted, so reviews kept catching something that should never
+      have been written.
+    </p>
+    <PrioriTrace />
     <p>
       A lake goes stale if nobody tends it. Every night the house-elves clear
       out what's no longer useful: old owls, session extracts, logs, finished
@@ -267,6 +289,18 @@ const SoftwareFactoryPage = () => (
       lands right there. The page only queues what I send, and the factory's own
       jobs carry it out through the same checks as everywhere else. The page
       itself never merges or deploys anything.
+    </p>
+
+    <h2>The O.W.L.s</h2>
+    <p>
+      A passed review tells me one PR is fine. To know whether the factory
+      itself is working, it sits exams, and they're set so that no desk marks
+      its own work.
+    </p>
+    <Owls />
+    <p>
+      The reviewers also run each repo's own tests themselves, in a room with no
+      keys in it.
     </p>
 
     <h2>Closing thoughts</h2>

@@ -3,7 +3,7 @@ import { Link } from 'gatsby'
 import ArticleLayout from '../../components/ArticleLayout'
 import FleetMap from '../../components/FleetMap'
 import HallCompare from '../../components/factory/HallCompare'
-import Owls from '../../components/factory/Owls'
+import Evals from '../../components/factory/Evals'
 import Pensieve from '../../components/factory/Pensieve'
 import PrioriTrace from '../../components/factory/PrioriTrace'
 import Roster from '../../components/factory/Roster'
@@ -291,16 +291,16 @@ const SoftwareFactoryPage = () => (
       itself never merges or deploys anything.
     </p>
 
-    <h2>The O.W.L.s</h2>
+    <h2>Evals and harnesses</h2>
     <p>
-      A passed review tells me one PR is fine. To know whether the factory
-      itself is working, it sits exams, and they're set so that no desk marks
-      its own work.
+      A passed review tells me one PR is fine. It doesn't tell me whether the
+      factory itself is working. For that I run evals on the factory, and the
+      harness around them is set up so that no desk grades its own work.
     </p>
-    <Owls />
+    <Evals />
     <p>
-      The reviewers also run each repo's own tests themselves, in a room with no
-      keys in it.
+      The reviewers also run each repo's own tests themselves, in a sandbox
+      with no credentials in it.
     </p>
 
     <h2>Closing thoughts</h2>

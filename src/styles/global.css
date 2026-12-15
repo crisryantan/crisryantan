@@ -1642,16 +1642,16 @@
   padding: 0 1.25rem 1.2rem;
 }
 
-/* The exams: six sheets, the later three tilted like the first. */
-.hp-owls-list .hp-layer:nth-child(4) {
+/* The evals: six cards, the later three tilted like the first. */
+.hp-evals-list .hp-layer:nth-child(4) {
   rotate: 0.4deg;
 }
 
-.hp-owls-list .hp-layer:nth-child(5) {
+.hp-evals-list .hp-layer:nth-child(5) {
   rotate: -0.5deg;
 }
 
-.hp-owls-list .hp-layer:nth-child(6) {
+.hp-evals-list .hp-layer:nth-child(6) {
   rotate: 0.3deg;
 }
 
@@ -2273,7 +2273,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .fm .hp-owls-list {
+  .fm .hp-evals-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2405,7 +2405,7 @@
 
 /* Three across only once the column beside the contents list is wide enough. */
 @media (min-width: 1280px) {
-  .fm .hp-owls-list {
+  .fm .hp-evals-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

@@ -167,11 +167,11 @@ const SoftwareFactoryPage = () => (
     </p>
     <p>
       People have started calling the code around the models the harness: the
-      gates, the checks, and the room each task works in. In my factory that's
-      the castle itself. The teachers use judgment and the castle doesn't. The
-      Fat Lady wants the password however good your argument is. So a rule that
-      has to hold every time gets built into the castle as a door, and a desk's
-      instructions only carry the parts that need judgment.
+      gates, the checks, and the sandbox each task works in. Models use
+      judgment and the harness doesn't. A model can be talked into something,
+      and a check in code can't. So a rule that has to hold every time gets
+      built into the harness as a check, and a desk's instructions only carry
+      the parts that need judgment.
     </p>
     <p>
       Work comes in through whichever door is nearest: my own words, a label on

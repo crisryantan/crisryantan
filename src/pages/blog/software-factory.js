@@ -115,7 +115,7 @@ const SoftwareFactoryPage = () => (
   <ArticleLayout
     title={title}
     description={description}
-    date="October 5, 2026"
+    date="December 20, 2026"
     readTime="8 min read"
     category="AI & Productivity"
     slug="/blog/software-factory"

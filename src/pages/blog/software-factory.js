@@ -128,17 +128,15 @@ const SoftwareFactoryPage = () => (
     </p>
     <h2>What's a software factory?</h2>
     <p>
-      For me, a software factory is the whole path from an ask to a reviewed PR,
-      run by agents. I set the outcome and make the calls. The agents do the
-      work, and nothing moves on until it's been checked.
+      A software factory is what you get when you hand a project to a team of AI
+      agents and they build it end to end.
     </p>
     <p>
-      I describe what I want in plain words, and the factory carries it from
-      there. It scopes the work into tasks, designs the big ones before any code
-      is written, builds each change, and has it reviewed by a different model
-      than the one that wrote it. It fixes what the review finds, opens the PR,
-      and watches it through CI and for a day after the merge. The only things
-      that come back to me are the decisions.
+      My part is the ask and the decisions. The factory does everything in
+      between: it scopes the work into tasks, designs the big pieces before any
+      code is written, builds each change, and has it reviewed by a different
+      model than the one that wrote it. It fixes what the review finds, opens
+      the PR, and watches it through CI and for a day after the merge.
     </p>
     <p>It's built in three layers.</p>
     <ThreeLayers />

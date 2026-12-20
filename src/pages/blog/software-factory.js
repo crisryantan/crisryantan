@@ -167,11 +167,14 @@ const SoftwareFactoryPage = () => (
 
     <h2 id="map">The Marauder's Map</h2>
     <p>
-      This map shows that path, room by room. A small task goes straight to
-      Harry, and a big one goes through a design and a plan first. Pick a trail
-      to follow, or tap any room to see who works there. The rooms on the side
-      handle messages, memory, data and alerts, model choices, and cleanup. They
-      support the work and add no approval step.
+      The Marauder's Map is how I keep an eye on the factory. It shows which
+      agents are working right now, what each one has in hand, and where every
+      piece of work sits between my ask and its merge. When something stalls, I
+      can see where without asking anyone for a status update.
+    </p>
+    <p>
+      The map below follows an ask through the castle. Pick a trail to follow,
+      or tap a room to see what happens there.
     </p>
     <FleetMap />
 

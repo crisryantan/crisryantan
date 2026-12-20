@@ -125,33 +125,6 @@ const SoftwareFactoryPage = () => (
       Software factories are all the rage, so I decided to join the bandwagon
       and model mine on the magical world of Harry Potter.
     </p>
-    <p>
-      McGonagall drafts the tasks. Harry builds them. Hermione and Moody review
-      the code from the other model family. Ron keeps goal on CI, and Snape is
-      first on any alert. Voldemort designs the big projects, and the
-      house-elves clean up overnight. I'm the Headmaster, which mostly means
-      making the calls they bring back to my office.
-    </p>
-    <p>
-      Over the summer I averaged about 90 GitHub contributions a week. Since the
-      factory went live in October, it's been about 380.
-    </p>
-    <WeeklyJump
-      before={{ label: 'Over the summer', value: 90 }}
-      after={{ label: 'Since the factory went live in October', value: 380 }}
-      graphLight={{
-        src: require('../../assets/images/github-contributions-light.png')
-          .default,
-        alt: 'GitHub contribution graph for the past year. Squares are light through the summer and turn much darker from the first week of October.',
-      }}
-      graphDark={{
-        src: require('../../assets/images/github-contributions-dark.png')
-          .default,
-        alt: 'GitHub contribution graph for the past year. Squares are faint through the summer and turn much brighter from the first week of October.',
-      }}
-      caption="My public GitHub contribution graph on 22 November 2026. The jump starts the week the factory went live."
-    />
-
     <h2>What I mean by a software factory</h2>
     <p>
       For me, a software factory is the whole path from an ask to a reviewed PR,
@@ -186,6 +159,25 @@ const SoftwareFactoryPage = () => (
       into changes, and checks decide whether each change is good enough to move
       on.
     </p>
+    <p>
+      Over the summer I averaged about 90 GitHub contributions a week. Since the
+      factory went live in October, it's hit about 1,030.
+    </p>
+    <WeeklyJump
+      before={{ label: 'Over the summer', value: 90 }}
+      after={{ label: 'Since the factory went live in October', value: 1030 }}
+      graphLight={{
+        src: require('../../assets/images/github-contributions-light.png')
+          .default,
+        alt: 'GitHub contribution graph for the past year. Squares are light through the summer, turn much darker from the first week of October and are darkest in December.',
+      }}
+      graphDark={{
+        src: require('../../assets/images/github-contributions-dark.png')
+          .default,
+        alt: 'GitHub contribution graph for the past year. Squares are faint through the summer, turn much brighter from the first week of October and are brightest in December.',
+      }}
+      caption="My public GitHub contribution graph on 20 December 2026. The jump starts the week the factory went live."
+    />
 
     <h2 id="map">The Marauder's Map</h2>
     <p>

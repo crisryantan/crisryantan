@@ -41,7 +41,7 @@ const WeeklyJump = ({ before, after, graphLight, graphDark, caption }) => {
                 <span className="hp-jump-number">
                   about{' '}
                   {reduce ? (
-                    row.value
+                    row.value.toLocaleString('en-US')
                   ) : (
                     <CountUp value={row.value} duration={1.6 + i * 0.6} />
                   )}
@@ -68,16 +68,16 @@ const WeeklyJump = ({ before, after, graphLight, graphDark, caption }) => {
         <img
           src={graphLight.src}
           alt={graphLight.alt}
-          width="912"
-          height="228"
+          width="763"
+          height="202"
           loading="lazy"
           className="dark:hidden"
         />
         <img
           src={graphDark.src}
           alt={graphDark.alt}
-          width="912"
-          height="228"
+          width="763"
+          height="202"
           loading="lazy"
           className="hidden dark:block"
         />

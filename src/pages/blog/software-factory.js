@@ -18,57 +18,57 @@ const desks = [
   [
     'McGonagall',
     'Chief of Staff',
-    'Turns what I ask for into work the factory can do. A small ask she just answers, a clear change becomes one task, and a big one becomes a project with a design and milestones. Tickets from my teammates go through her too. She hands each task to Harry, decides what happens next after every review, and brings me only what needs me.',
+    'Turns what I ask for into tasks the factory can build, each with a clear scope and a definition of done. A big ask becomes a project with a design and milestones. She runs on a strong model, because every task after hers is only as good as its brief.',
   ],
   [
     'Voldemort',
     'Systems Architect',
-    "Designs the biggest projects, on the most capable model I have. Hermione and Moody review his designs, and I approve them. He's the most powerful wizard in the castle, so he designs and never touches the code.",
+    'Designs the biggest projects before any code is written. He runs on the most capable model I have, because a design mistake is the most expensive kind to make. The reviewers check his designs, I approve them, and he never writes code.',
   ],
   [
     'Harry',
     'Senior Engineer',
-    "Builds the code, a few tasks at a time. He fixes what the reviewers find, opens the PR, and looks after it until it merges: failing checks, conflicts, and my teammates' comments all come back to him.",
+    "Builds the code and looks after each PR until it merges. He runs on a cheaper, everyday model. By the time a task reaches him, McGonagall has already written down the scope and what done looks like, so the building doesn't need the most expensive one.",
   ],
   [
     'Hermione',
     'Staff Engineer',
-    'Reviews what Harry builds, with a different model family than the one that wrote it. She starts fresh every time, runs the tests herself, and nothing goes out without her pass. She also fact-checks what the review bots say.',
+    "Reviews what Harry builds. She runs on a strong model from a different family than the one that wrote the code, so the two don't share blind spots. She starts fresh each time and runs the tests herself.",
   ],
   [
     'Moody',
     'Security Reviewer',
-    "Reviews code written by Claude, my own sessions included, security first. Nothing gets pushed without a pass from the other model family. He brings constant vigilance and trusts nothing he hasn't checked himself. My teammates can ask him for a review too.",
+    "The security reviewer. He runs on a strong model from a different family than the code's author, my own sessions included, because security is where a missed detail costs the most. He trusts nothing he hasn't checked himself, and my teammates can ask him for a review too.",
   ],
   [
     'Ron',
     'Release Engineer',
-    'Watches CI, deploys, and releases, and sorts every change into routine or needs-me. When a build breaks he calls it real, flaky, or infra, and he keeps an eye on each merge for a day after it lands. He writes the morning PR lineup and the weekly scoreboard. He kept goal at school, which fits watching everything coming at the hoops.',
+    "Watches CI, deploys, and releases, and tells me whether a broken build is real, flaky, or infra. That's a lot of small, quick calls, so he runs on a fast, cheap model.",
   ],
   [
     "The Marauder's Map",
     'Patrol',
-    'Watches every PR and check, wakes Ron when something changes, and declares mischief managed once a merged task has landed.',
+    'Watches every PR and check, wakes Ron when something changes, and marks a merged task as landed.',
   ],
   [
     'Snape',
     'Data Analyst',
-    "Answers questions with data, and shows the query behind every number. When an alert pages the team he's on it first with what broke and why, he remembers how each alert has behaved before, and he brings back a fix when someone on call asks for one. His potions book is full of corrections to the official recipe, the attitude I want from whoever reads my data.",
+    "Answers questions with data and shows the query behind every number. When an alert pages the team, he's first on it with what broke and why. He runs on an everyday model too, which writes accurate queries at a moderate cost.",
   ],
   [
     "Dumbledore's portrait",
     'Knowledge Manager',
-    "Reviews the day each weeknight and keeps the factory's memory up to date: what every desk knows, and why each rule exists.",
+    "Keeps the shared memory up to date. Each weeknight he reviews the day and fixes what the agents know and why each rule exists. It's one run a night, so it can afford a strong model.",
   ],
   [
     'Ollivander',
     'Model Keeper',
-    'Fits each desk with the right model the way he fits wands, and moves a desk to another one when its model is down. Costlier moves wait for me.',
+    'Matches each agent to a model by what its job needs: judgment, volume, or cost. When a model is down he moves the agent to another one, and any move that costs more waits for me.',
   ],
   [
     'The house-elves',
     'Cleanup',
-    "Every night they clear out what's gone stale, so the factory doesn't fill up with old messages, logs, and drafts. Like the real ones, they work while the castle sleeps.",
+    "The factory's garbage collection. Scripts run every night and clear out what nothing uses anymore: finished runs, old messages and logs, and drafts nobody started. Everything goes to a bin first, so a mistake can be undone.",
   ],
 ]
 
@@ -134,21 +134,20 @@ const SoftwareFactoryPage = () => (
     <p>It's built in three layers.</p>
     <ThreeLayers />
     <p>
-      Scripts handle messages, worktrees, checks, and watching for changes.
-      Models handle the parts that need judgment. Each task starts fresh with
-      only the context it needs, and no agent reviews its own work.
+      Scripts handle messages, checks, and watching for changes. Models handle
+      the parts that need judgment. Each task starts fresh with only the context
+      it needs, and no agent reviews its own work.
     </p>
     <p>
-      People have started calling the code around the models the harness: the
-      gates, the checks, and the sandbox each task works in. Models use
-      judgment and the harness doesn't. A model can be talked into something,
-      and a check in code can't. So a rule that has to hold every time gets
-      built into the harness as a check, and a desk's instructions only carry
-      the parts that need judgment.
+      The code around the models is called the harness: the gates, the checks,
+      and the sandbox each task works in. A model can be talked into something,
+      and a check in code can't. So a rule that has to hold every time is built
+      into the harness as a check, and a desk's instructions carry only what
+      needs judgment.
     </p>
     <p>
-      Work comes in through whichever door is nearest: my own words, a label on
-      an issue or a PR, or a message in our team chat. New tickets get sorted
+      Work comes in three ways: my own words, a label on an issue or a PR, or a
+      message in our team chat. New tickets get sorted
       into build it, split it, ask me, or leave it for later. When an agent hits
       a real question, it writes down the options and the one it would pick,
       parks that one task, and everything else keeps moving.
@@ -181,13 +180,12 @@ const SoftwareFactoryPage = () => (
 
     <h2 id="map">The Marauder's Map</h2>
     <p>
-      This is how work moves through the castle, footprints and all. The trail
-      follows an ask from my words to a watched merge. A small task takes the
-      short way to Harry, and a big one goes through a design and a plan first.
-      Pick a trail to follow, or tap any room to see who works there. The rooms
-      alongside handle messages, memory, data and alerts, model choices, and
-      cleanup. They're the supporting cast rather than another approval step on
-      every task.
+      This map shows how work moves through the factory, from my ask to a merge
+      that's still being watched. A small task goes straight to Harry, and a big
+      one goes through a design and a plan first. Pick a trail to follow, or tap
+      any room to see who works there. The rooms on the side handle messages,
+      memory, data and alerts, model choices, and cleanup. They support the work
+      and add no approval step.
     </p>
     <FleetMap />
 
@@ -198,17 +196,14 @@ const SoftwareFactoryPage = () => (
       circles={circles}
       short={shortNames}
     />
-    <p>
-      There are scripts behind the desks too. The Owl Post carries messages and
-      Gringotts handles backups. Neither needs a model.
-    </p>
 
     <h2>The Pensieve, my context lake</h2>
     <p>
-      The Pensieve is one shared memory that every agent reads from, so no task
-      starts from scratch. Three things go in: notes that people write, facts
-      that scripts and accepted lessons record, and a short, scrubbed summary of
-      each session.
+      The Pensieve is the context all the agents share. What one learns, the
+      rest start with: a lesson from a review reaches the next build, and a fact
+      about a repo reaches whoever works on it next. Three things go in: notes
+      that people write, facts that scripts and accepted lessons record, and a
+      short, scrubbed summary of each session.
     </p>
     <Pensieve avatars={avatars} />
     <p>
@@ -249,22 +244,26 @@ const SoftwareFactoryPage = () => (
     <h2>The Great Hall</h2>
     <p>
       The Great Hall is a small web page on my machine that shows the whole
-      factory in one place: a card for every desk, a list of what's waiting on
-      me, and a feed of everything the factory did in the last two days. From
-      there I can open any desk to see its recent work, ask it a question, or
-      handle a small decision without going back to the terminal.
+      factory in one place. Every agent has a card with the model it runs on
+      and its recent runs, and most show what those runs cost. Beside the cards
+      are the list of
+      what's waiting on me and a feed of everything the factory did in the last
+      two days. From there I can open any agent to see its work, ask it a
+      question, or handle a small decision without going back to the terminal.
+      Other tabs show who is working on what right now, each big project step
+      by step, and the review settings.
     </p>
     <HallCompare
       light={require('../../assets/images/great-hall-light.avif').default}
       dark={require('../../assets/images/great-hall-dark.avif').default}
-      alt="The Great Hall page. On the left, the staff table: a card for each desk with its portrait, role, status, runs, and cost, and a slim row for each background script under Behind the scenes. On the right, a Needs you panel with two items, and a feed called the Daily Prophet listing recent messages, events, and runs, with an Open PR button beside each line that names a pull request."
+      alt="The Great Hall tab of the office page, with tabs for the Marauder's Map, Lines and Settings beside it. On the left, the staff table: a card for each agent with its portrait, role, the model it runs on, its status, and its runs for the day, most with their cost. Two reviewers' cards also show the month's tokens and cost. Under them, a slim row for each background script under Behind the scenes. On the right, a Needs you panel with two items, and a feed called the Daily Prophet listing recent runs, reviews, messages and events, with an Open PR button beside each line that names a pull request."
       caption="The Great Hall, filled with made-up demo data. Every repo, task, and number in it is invented."
     />
     <p>
-      Each desk's page also has a conversation box, so I can ask Ron why a build
-      stopped, hand Harry a task, or send Moody a PR to review, and the answer
-      lands right there. The page only queues what I send, and the factory's own
-      jobs carry it out through the same checks as everywhere else. The page
+      Each desk's page also has a conversation box, so I can ask why a build
+      stopped, hand over a task, or send a PR for review, and the answer lands
+      right there. The page only queues what I send. The factory's own jobs
+      carry it out through the same checks as everything else, and the page
       itself never merges or deploys anything.
     </p>
 

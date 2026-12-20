@@ -102,12 +102,12 @@ const HallCompare = ({ light, dark, alt, caption }) => {
           }}
           aria-label="How much of the hall is shown by day"
         />
-        <img src={light} alt={alt} width="1600" height="1125" loading="lazy" />
+        <img src={light} alt={alt} width="1600" height="1440" loading="lazy" />
         <img
           src={dark}
           alt=""
           width="1600"
-          height="1125"
+          height="1440"
           loading="lazy"
           className="hp-compare-top"
         />

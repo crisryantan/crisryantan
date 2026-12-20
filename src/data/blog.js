@@ -12,7 +12,7 @@ const blogPosts = [
     id: 0,
     title: 'Harry Potter and the Order of the Agents',
     excerpt:
-      'Software factories are all the rage, so I decided to join the bandwagon and model mine on the magical world of Harry Potter.',
+      'Software factories are all the rage these days. I was curious how one would change my workflow and the impact of my work, so I built my own, modelled on the magical world of Harry Potter.',
     date: 'December 20, 2026',
     readTime: '8 min read',
     category: 'AI & Productivity',

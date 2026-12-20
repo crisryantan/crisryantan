@@ -12,7 +12,7 @@ import WeeklyJump from '../../components/factory/WeeklyJump'
 
 const title = 'Harry Potter and the Order of the Agents'
 const description =
-  'Software factories are all the rage, so I decided to join the bandwagon and model mine on the magical world of Harry Potter.'
+  'Software factories are all the rage these days. I was curious how one would change my workflow and the impact of my work, so I built my own, modelled on the magical world of Harry Potter.'
 
 const desks = [
   [
@@ -121,11 +121,12 @@ const SoftwareFactoryPage = () => (
     slug="/blog/software-factory"
     tags={['AI & Productivity', 'AI Agents', 'Developer Workflow']}
   >
-    <p className="text-lg italic mb-8">
-      Software factories are all the rage, so I decided to join the bandwagon
-      and model mine on the magical world of Harry Potter.
+    <p>
+      Software factories are all the rage these days. I was curious how one
+      would change my workflow and the impact of my work, so I built my own,
+      modelled on the magical world of Harry Potter.
     </p>
-    <h2>What I mean by a software factory</h2>
+    <h2>What's a software factory?</h2>
     <p>
       For me, a software factory is the whole path from an ask to a reviewed PR,
       run by agents. I set the outcome and make the calls. The agents do the
@@ -144,7 +145,7 @@ const SoftwareFactoryPage = () => (
     <p>
       Scripts handle messages, checks, and watching for changes. Models handle
       the parts that need judgment. Each task starts fresh with only the context
-      it needs, and no agent reviews its own work.
+      it needs.
     </p>
     <p>
       Over the summer I averaged about 90 GitHub contributions a week. Since the
@@ -168,12 +169,11 @@ const SoftwareFactoryPage = () => (
 
     <h2 id="map">The Marauder's Map</h2>
     <p>
-      This map shows how work moves through the factory, from my ask to a merge
-      that's still being watched. A small task goes straight to Harry, and a big
-      one goes through a design and a plan first. Pick a trail to follow, or tap
-      any room to see who works there. The rooms on the side handle messages,
-      memory, data and alerts, model choices, and cleanup. They support the work
-      and add no approval step.
+      This map shows that path, room by room. A small task goes straight to
+      Harry, and a big one goes through a design and a plan first. Pick a trail
+      to follow, or tap any room to see who works there. The rooms on the side
+      handle messages, memory, data and alerts, model choices, and cleanup. They
+      support the work and add no approval step.
     </p>
     <FleetMap />
 
@@ -189,30 +189,9 @@ const SoftwareFactoryPage = () => (
     <p>
       The Pensieve is the context all the agents share. What one learns, the
       rest start with: a lesson from a review reaches the next build, and a fact
-      about a repo reaches whoever works on it next. Three things go in: notes
-      that people write, facts that scripts and accepted lessons record, and a
-      short, scrubbed summary of each session.
+      about a repo reaches whoever works on it next.
     </p>
     <Pensieve avatars={avatars} />
-    <p>
-      It keeps one current fact per subject. When a fact changes, the old one
-      stays on record with its dates, so yesterday's answer never passes for
-      today's. Each task gets only the facts it needs.
-    </p>
-    <p>
-      Reviews and designs use it too. On my private repos, a reviewer gets the
-      facts about the files a change touches, marked as data and never as
-      instructions, and checks each one against the code before relying on it.
-      Public repos never get them.
-    </p>
-    <p>
-      Memory goes stale if nobody looks after it. Each weeknight the day is
-      reviewed for anything an agent had to look up twice, and the fixes are
-      written up. Additions apply on their own, and edits and removals wait for
-      me. A nightly cleanup removes what nothing uses anymore. Whatever it
-      removes goes to a bin first, and the record of what was approved is never
-      touched.
-    </p>
     <h3>Why each rule exists</h3>
     <p>
       The same memory records why the factory works the way it does. Every
@@ -275,11 +254,10 @@ const SoftwareFactoryPage = () => (
 
     <h2>Closing thoughts</h2>
     <p>
-      The biggest change is what I no longer chase. Scripts do the watching. An
-      approved milestone starts its own tasks, fix rounds start on their own,
-      and the lowest-risk changes merge without me. A broken build reaches me
-      already called real, flaky, or infra. Teammates get a review without
-      waiting for someone's afternoon to free up.
+      The biggest change is what I no longer chase. An approved milestone
+      starts its own tasks, fix rounds start on their own, and the lowest-risk
+      changes merge without me. Teammates get a review without waiting for
+      someone's afternoon to free up.
     </p>
     <p>
       Review the factory, not the code. When a change comes out wrong, the quick

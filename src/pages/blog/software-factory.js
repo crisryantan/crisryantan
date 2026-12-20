@@ -131,32 +131,20 @@ const SoftwareFactoryPage = () => (
       run by agents. I set the outcome and make the calls. The agents do the
       work, and nothing moves on until it's been checked.
     </p>
+    <p>
+      I describe what I want in plain words, and the factory carries it from
+      there. It scopes the work into tasks, designs the big ones before any code
+      is written, builds each change, and has it reviewed by a different model
+      than the one that wrote it. It fixes what the review finds, opens the PR,
+      and watches it through CI and for a day after the merge. The only things
+      that come back to me are the decisions.
+    </p>
     <p>It's built in three layers.</p>
     <ThreeLayers />
     <p>
       Scripts handle messages, checks, and watching for changes. Models handle
       the parts that need judgment. Each task starts fresh with only the context
       it needs, and no agent reviews its own work.
-    </p>
-    <p>
-      The code around the models is called the harness: the gates, the checks,
-      and the sandbox each task works in. A model can be talked into something,
-      and a check in code can't. So a rule that has to hold every time is built
-      into the harness as a check, and a desk's instructions carry only what
-      needs judgment.
-    </p>
-    <p>
-      Work comes in three ways: my own words, a label on an issue or a PR, or a
-      message in our team chat. New tickets get sorted
-      into build it, split it, ask me, or leave it for later. When an agent hits
-      a real question, it writes down the options and the one it would pick,
-      parks that one task, and everything else keeps moving.
-    </p>
-    <p>
-      In a factory, code stops being something I write by hand and becomes what
-      the factory produces: the intent goes in as a written spec, agents turn it
-      into changes, and checks decide whether each change is good enough to move
-      on.
     </p>
     <p>
       Over the summer I averaged about 90 GitHub contributions a week. Since the
@@ -268,6 +256,12 @@ const SoftwareFactoryPage = () => (
     </p>
 
     <h2>Evals and harnesses</h2>
+    <p>
+      The harness is the code around the models: the gates, the checks, and the
+      sandbox each task works in. A model can be talked into something and a
+      check in code can't, so any rule that has to hold every time is built into
+      the harness as a check.
+    </p>
     <p>
       A passed review tells me one PR is fine. It doesn't tell me whether the
       factory itself is working. For that I run evals on the factory, and the

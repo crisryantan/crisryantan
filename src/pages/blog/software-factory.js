@@ -203,63 +203,48 @@ const SoftwareFactoryPage = () => (
       Gringotts handles backups. Neither needs a model.
     </p>
 
-    <h2>The Pensieve</h2>
+    <h2>The Pensieve, my context lake</h2>
     <p>
-      The Pensieve is the context lake of my software factory: one pool of
-      memory every desk dips into, instead of each starting from scratch. Two
-      kinds of memory feed it: a knowledge folder that people write, and a table
-      of facts that scripts and accepted lessons write. One selector picks from
-      both for each run. The table lives in a SQLite file with full-text search.
-      When a session ends, a hook stores a short, scrubbed extract of what was
-      asked and answered, never the tool output.
+      The Pensieve is one shared memory that every agent reads from, so no task
+      starts from scratch. Three things go in: notes that people write, facts
+      that scripts and accepted lessons record, and a short, scrubbed summary of
+      each session.
     </p>
     <Pensieve avatars={avatars} />
     <p>
       It keeps one current fact per subject. When a fact changes, the old one
-      stays in the bowl with its dates, so yesterday's answer never passes for
-      today's. A new session starts from a short digest and its last checkpoint
-      instead of hours of history.
+      stays on record with its dates, so yesterday's answer never passes for
+      today's. Each task gets only the facts it needs.
     </p>
     <p>
-      Each weeknight, Dumbledore's portrait reviews the day for anything a desk
-      had to look up twice and writes memory fixes. His additions apply on their
-      own with a note to me. His edits and removals wait for me.
+      Reviews and designs use it too. On my private repos, a reviewer gets the
+      facts about the files a change touches, marked as data and never as
+      instructions, and checks each one against the code before relying on it.
+      Public repos never get them.
     </p>
     <p>
-      The lake reaches the reviews too. When Hermione or Moody reviews a change
-      to one of my private repos, they get the facts about the files it touches,
-      numbered and marked as data, never instructions. A fact can be stale, so
-      they check it against the code before a finding leans on it, and cite its
-      number when one does. Whoever writes a design, and both reviewers who
-      check it, get the same facts for the repos the project touches. Public
-      repos never get them.
+      Memory goes stale if nobody looks after it. Each weeknight the day is
+      reviewed for anything an agent had to look up twice, and the fixes are
+      written up. Additions apply on their own, and edits and removals wait for
+      me. A nightly cleanup removes what nothing uses anymore. Whatever it
+      removes goes to a bin first, and the record of what was approved is never
+      touched.
     </p>
-    <h3>Priori Incantatem</h3>
+    <h3>Why each rule exists</h3>
     <p>
-      The Pensieve also remembers why the factory is the way it is. There's a
-      spell, Priori Incantatem, that makes a wand replay the spells it has cast,
-      newest first. I can do the same with any rule in the factory. Every check,
-      lesson, and line in a reviewer's brief links back to the mistake that
-      caused it, so I can follow a rule back to the mistake that put it there,
-      and follow a fix forward to see whether that mistake ever came back. It
-      also lists the rules nothing has needed in months, so I can retire them.
+      The same memory records why the factory works the way it does. Every
+      check, lesson, and reviewer instruction links back to the mistake that
+      caused it. I can trace a rule back to that mistake, trace a fix forward to
+      see if the mistake came back, and retire rules nothing has needed in
+      months.
     </p>
     <p>
-      The first time I ran it, 8 of the 17 rules the factory had learned from
-      repeated review findings had seen their mistake come back. The clearest
-      case was a rule that had reached the reviewers but not the place where the
-      work gets drafted, so reviews kept catching something that should never
-      have been written.
+      The first time I ran it, the mistake had come back for 8 of the 17 rules
+      learned from repeated review findings. In the clearest case, a rule had
+      reached the reviewers but not the step where work is drafted, so reviews
+      kept catching something that should never have been written.
     </p>
     <PrioriTrace />
-    <p>
-      A lake goes stale if nobody tends it. Every night the house-elves clear
-      out what's no longer useful: old owls, session extracts, logs, finished
-      run folders, drafts nobody started, and facts no desk uses anymore. Facts
-      past their expiry date are retired but kept with their dates. The elves
-      follow fixed rules, everything they remove goes to a bin first, and the
-      record of what was approved and reviewed is never touched.
-    </p>
 
     <h2>The Great Hall</h2>
     <p>

@@ -132,11 +132,14 @@ const SoftwareFactoryPage = () => (
       agents and they build it end to end.
     </p>
     <p>
-      My part is the ask and the decisions. The factory does everything in
-      between: it scopes the work into tasks, designs the big pieces before any
-      code is written, builds each change, and has it reviewed by a different
-      model than the one that wrote it. It fixes what the review finds, opens
-      the PR, and watches it through CI and for a day after the merge.
+      My part is the ask and the decisions. The factory builds everything in
+      between, from the first task to the watched merge. It scopes the work into
+      tasks and designs the big pieces before any code is written. Then it works
+      through the plan on its own: each task starts as soon as the work it
+      depends on is ready, and is built, then reviewed by a different model
+      than the one that wrote it. It fixes what the review finds, opens the PR,
+      watches it through CI and for a day after the merge, and moves on to the
+      next.
     </p>
     <p>It's built in three layers.</p>
     <ThreeLayers />

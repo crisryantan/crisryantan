@@ -258,21 +258,19 @@ const SoftwareFactoryPage = () => (
 
     <h2>Closing thoughts</h2>
     <p>
-      The biggest change is what I no longer chase. An approved milestone
-      starts its own tasks, fix rounds start on their own, and the lowest-risk
-      changes merge without me. Teammates get a review without waiting for
-      someone's afternoon to free up.
+      The biggest change is where my attention goes. I don't chase builds, nudge
+      reviews or babysit PRs anymore. My time goes to deciding what's worth
+      building and making the calls the factory brings back, and teammates get a
+      review without waiting for someone's afternoon to free up.
     </p>
     <p>
-      Review the factory, not the code. When a change comes out wrong, the quick
-      fix is to patch the code and move on. That fixes one PR, and the next
-      build makes the same mistake, because nothing about the factory changed.
-      So I ask why the factory let it through and fix that instead: a job file
-      that never said what done looks like, a check nobody wrote, a reviewer
-      never told what to look for. That fix lands on every build after it. Most
-      of my factory was built this way, one escaped mistake at a time. Its
-      newest upgrades come down the same line as any other project: designed,
-      reviewed, built, and checked by the factory itself.
+      Review the factory, not the code. When a change comes out wrong, patching
+      it fixes one PR, and the next build makes the same mistake. So I ask why
+      the factory let it through and fix that instead: a task that never said
+      what done looks like, a check nobody wrote, a reviewer never told what to
+      look for. That fix lands on every build after it. Most of my factory was
+      built this way, one escaped mistake at a time, and its newest features
+      come down the same line as any other project.
     </p>
     <p>
       The time the factory gives back goes to impact: deciding what each change
